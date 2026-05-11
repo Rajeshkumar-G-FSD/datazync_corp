@@ -1477,6 +1477,78 @@
       .contact-form-card { padding: 32px 24px; }
       .cf-row { grid-template-columns: 1fr; }
     }
+
+    /* ── CLIENT LOGOS MARQUEE ── */
+    .clients-section {
+      background: linear-gradient(135deg, #f8f9fb 0%, #f0f2f5 100%);
+      padding: 44px 0 48px;
+      overflow: hidden;
+      border-top: 1px solid #e8eaed;
+      border-bottom: 1px solid #e8eaed;
+    }
+    .clients-label {
+      text-align: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #b0b8c8;
+      letter-spacing: 0.18em;
+      margin-bottom: 36px;
+      text-transform: uppercase;
+    }
+    .marquee-outer {
+      overflow: hidden;
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 12%, #000 88%, transparent 100%);
+      mask-image: linear-gradient(to right, transparent 0%, #000 12%, #000 88%, transparent 100%);
+    }
+    .marquee-track {
+      display: flex;
+      align-items: center;
+      width: max-content;
+      animation: logoScroll 34s linear infinite;
+    }
+    .marquee-track:hover { animation-play-state: paused; }
+    .marquee-logo {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 20px;
+      flex-shrink: 0;
+    }
+    .marquee-logo-card {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #fff;
+      border-radius: 16px;
+      border: 1px solid #e4e8ef;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.055), 0 1px 4px rgba(0,0,0,0.04);
+      padding: 16px 28px;
+      width: 160px;
+      height: 84px;
+      transition: box-shadow 0.32s ease, transform 0.32s ease, border-color 0.32s ease;
+      cursor: default;
+    }
+    .marquee-logo-card:hover {
+      box-shadow: 0 8px 32px rgba(0,0,0,0.11), 0 2px 8px rgba(0,0,0,0.07);
+      transform: translateY(-3px);
+      border-color: #d0d6e0;
+    }
+    .marquee-logo-card img {
+      height: 46px;
+      width: 100%;
+      object-fit: contain;
+      filter: grayscale(15%) opacity(0.88);
+      transition: filter 0.32s ease;
+      user-select: none;
+      pointer-events: none;
+    }
+    .marquee-logo-card:hover img {
+      filter: grayscale(0%) opacity(1);
+    }
+    @keyframes logoScroll {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
   </style>
   <!-- Apple theme override — must stay AFTER inline <style> -->
   <link rel="stylesheet" href="apple-theme.css">
@@ -1537,6 +1609,90 @@
     
 
    
+    </div>
+  </section>
+
+  <!-- CLIENT LOGOS MARQUEE -->
+  <section class="clients-section">
+    <p class="clients-label">Trusted by Our Clients</p>
+    <div class="marquee-outer">
+      <div class="marquee-track">
+
+        <!-- ── Set 1 ── -->
+        <span class="marquee-logo">
+          <div class="marquee-logo-card">
+            <img src="https://i.postimg.cc/B6mTJ7CZ/goto-transparent.png" alt="GoTo" loading="lazy">
+          </div>
+        </span>
+        <span class="marquee-logo">
+          <div class="marquee-logo-card">
+            <img src="https://i.postimg.cc/7LMdkXgC/a-modern-logo-design-for-a-car-wash-show-u-BBIh-GPu-QQm-Y28kat-UBAJw-C2Xq8vg5T4-wc-Os-Bksd-I4w-sd.jpg" alt="Client" loading="lazy">
+          </div>
+        </span>
+        <span class="marquee-logo">
+          <div class="marquee-logo-card">
+            <img src="https://i.postimg.cc/LX976fT6/Chat-GPT-Image-May-1-2026-06-31-11-AM.png" alt="Client" loading="lazy">
+          </div>
+        </span>
+        <span class="marquee-logo">
+          <div class="marquee-logo-card">
+            <img src="https://i.postimg.cc/g0Mtqb7b/Whats-App-Image-2026-04-26-at-2-33-38-PM.jpg" alt="Client" loading="lazy">
+          </div>
+        </span>
+        <span class="marquee-logo">
+          <div class="marquee-logo-card">
+            <img src="https://i.postimg.cc/76HcY7Vw/SK-Homes.png" alt="SK Homes" loading="lazy">
+          </div>
+        </span>
+        <span class="marquee-logo">
+          <div class="marquee-logo-card">
+            <img src="https://i.postimg.cc/9MzdQLpr/SEzee.jpg" alt="SEzee" loading="lazy">
+          </div>
+        </span>
+        <span class="marquee-logo">
+          <div class="marquee-logo-card">
+            <img src="https://i.postimg.cc/1R7PPPfc/ayani-logo.jpg" alt="Ayani" loading="lazy">
+          </div>
+        </span>
+
+        <!-- ── Set 2 (duplicate — seamless loop) ── -->
+        <span class="marquee-logo">
+          <div class="marquee-logo-card">
+            <img src="https://i.postimg.cc/B6mTJ7CZ/goto-transparent.png" alt="GoTo" loading="lazy">
+          </div>
+        </span>
+        <span class="marquee-logo">
+          <div class="marquee-logo-card">
+            <img src="https://i.postimg.cc/7LMdkXgC/a-modern-logo-design-for-a-car-wash-show-u-BBIh-GPu-QQm-Y28kat-UBAJw-C2Xq8vg5T4-wc-Os-Bksd-I4w-sd.jpg" alt="Client" loading="lazy">
+          </div>
+        </span>
+        <span class="marquee-logo">
+          <div class="marquee-logo-card">
+            <img src="https://i.postimg.cc/LX976fT6/Chat-GPT-Image-May-1-2026-06-31-11-AM.png" alt="Client" loading="lazy">
+          </div>
+        </span>
+        <span class="marquee-logo">
+          <div class="marquee-logo-card">
+            <img src="https://i.postimg.cc/g0Mtqb7b/Whats-App-Image-2026-04-26-at-2-33-38-PM.jpg" alt="Client" loading="lazy">
+          </div>
+        </span>
+        <span class="marquee-logo">
+          <div class="marquee-logo-card">
+            <img src="https://i.postimg.cc/76HcY7Vw/SK-Homes.png" alt="SK Homes" loading="lazy">
+          </div>
+        </span>
+        <span class="marquee-logo">
+          <div class="marquee-logo-card">
+            <img src="https://i.postimg.cc/9MzdQLpr/SEzee.jpg" alt="SEzee" loading="lazy">
+          </div>
+        </span>
+        <span class="marquee-logo">
+          <div class="marquee-logo-card">
+            <img src="https://i.postimg.cc/1R7PPPfc/ayani-logo.jpg" alt="Ayani" loading="lazy">
+          </div>
+        </span>
+
+      </div>
     </div>
   </section>
 

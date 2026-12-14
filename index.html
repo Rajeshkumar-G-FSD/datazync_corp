@@ -2,10 +2,10 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <link rel="icon" type="image/png" sizes="48x48" href="https://i.postimg.cc/1321zY27/datazync-logo-transparant.png">
-  <link rel="icon" type="image/png" sizes="96x96" href="https://i.postimg.cc/1321zY27/datazync-logo-transparant.png">
-  <link rel="shortcut icon" href="https://i.postimg.cc/1321zY27/datazync-logo-transparant.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="https://i.postimg.cc/1321zY27/datazync-logo-transparant.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="public/images/datazync-favicon.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="public/images/datazync-favicon.png">
+  <link rel="shortcut icon" href="public/images/datazync-favicon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="public/images/datazync-apple-touch.png">
   <meta name="theme-color" content="#080810">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>DataZync — Smart Automation for a Digital World</title>
@@ -20,7 +20,7 @@
   <meta property="og:url" content="https://datazync.com/">
   <meta property="og:title" content="DataZync — Smart Automation for a Digital World">
   <meta property="og:description" content="DataZync builds high-performance websites, mobile apps, and digital marketing campaigns for businesses in Coimbatore and across Tamil Nadu. Free consultation available.">
-  <meta property="og:image" content="https://i.postimg.cc/1321zY27/datazync-logo-transparant.png">
+  <meta property="og:image" content="https://datazync.com/public/images/datazync-logo-full.jpg">
   <meta property="og:site_name" content="DataZync">
   <meta property="og:locale" content="en_IN">
 
@@ -28,7 +28,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="DataZync — Smart Automation for a Digital World">
   <meta name="twitter:description" content="DataZync builds high-performance websites, mobile apps, and digital marketing campaigns for businesses in Coimbatore and Tamil Nadu.">
-  <meta name="twitter:image" content="https://i.postimg.cc/1321zY27/datazync-logo-transparant.png">
+  <meta name="twitter:image" content="https://datazync.com/public/images/datazync-logo-full.jpg">
 
   <!-- Schema: Organization + LocalBusiness -->
   <script type="application/ld+json">
@@ -42,13 +42,13 @@
         "url": "https://datazync.com",
         "logo": {
           "@type": "ImageObject",
-          "url": "https://i.postimg.cc/1321zY27/datazync-logo-transparant.png",
+          "url": "https://datazync.com/public/images/datazync-logo-full.jpg",
           "width": 512,
           "height": 512
         },
-        "image": "https://i.postimg.cc/1321zY27/datazync-logo-transparant.png",
+        "image": "https://datazync.com/public/images/datazync-logo-full.jpg",
         "description": "DataZync is a web development and digital marketing agency based in Coimbatore, Tamil Nadu, India. We specialise in websites, mobile apps, SEO, and social media marketing.",
-        "telephone": "+918072117912",
+        "telephone": "+917806897800",
         "email": "hello@datazync.com",
         "foundingDate": "2023",
         "founder": { "@type": "Person", "name": "Rajeshkumar" },
@@ -121,7 +121,7 @@
           {
             "@type": "Question",
             "name": "How do I get started with DataZync?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Simply fill out the free consultation form on our website or WhatsApp us at +91 8072117912. We respond within 4 hours on business days." }
+            "acceptedAnswer": { "@type": "Answer", "text": "Simply fill out the free consultation form on our website or WhatsApp us at +91 780 689 7800. We respond within 4 hours on business days." }
           }
         ]
       }
@@ -1478,86 +1478,145 @@
       .cf-row { grid-template-columns: 1fr; }
     }
 
-    /* ── CLIENT LOGOS MARQUEE ── */
+    /* ── CLIENTS: HANGING POLAROID CLOTHESLINE ── */
     .clients-section {
-      background: linear-gradient(135deg, #f8f9fb 0%, #f0f2f5 100%);
-      padding: 44px 0 48px;
+      position: relative;
+      padding: 64px 0 40px;
       overflow: hidden;
-      border-top: 1px solid #e8eaed;
-      border-bottom: 1px solid #e8eaed;
+      background:
+        radial-gradient(ellipse at 85% 90%, rgba(196, 236, 180, 0.45) 0%, transparent 55%),
+        radial-gradient(ellipse at 40% 100%, rgba(250, 222, 196, 0.5) 0%, transparent 60%),
+        linear-gradient(180deg, #fdf9f5 0%, #f8f2ea 100%);
     }
     .clients-label {
       text-align: center;
-      font-size: 0.72rem;
+      font-size: 0.78rem;
       font-weight: 700;
-      color: #b0b8c8;
-      letter-spacing: 0.18em;
-      margin-bottom: 36px;
+      color: #9a958c;
+      letter-spacing: 0.2em;
       text-transform: uppercase;
+      margin: 0 0 8px;
     }
-    .marquee-outer {
-      overflow: hidden;
-      -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 12%, #000 88%, transparent 100%);
-      mask-image: linear-gradient(to right, transparent 0%, #000 12%, #000 88%, transparent 100%);
-    }
-    .marquee-track {
-      display: flex;
-      align-items: center;
-      width: max-content;
-      animation: logoScroll 34s linear infinite;
-    }
-    .marquee-track:hover { animation-play-state: paused; }
-    .marquee-logo {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0 20px;
-      flex-shrink: 0;
-    }
-    .marquee-logo-card {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: #fff;
-      border-radius: 16px;
-      border: 1px solid #e4e8ef;
-      box-shadow: 0 2px 16px rgba(0,0,0,0.055), 0 1px 4px rgba(0,0,0,0.04);
-      padding: 16px 28px;
-      width: 160px;
-      height: 84px;
-      transition: box-shadow 0.32s ease, transform 0.32s ease, border-color 0.32s ease;
-      cursor: default;
-    }
-    .marquee-logo-card:hover {
-      box-shadow: 0 8px 32px rgba(0,0,0,0.11), 0 2px 8px rgba(0,0,0,0.07);
-      transform: translateY(-3px);
-      border-color: #d0d6e0;
-    }
-    .marquee-logo-card img {
-      height: 46px;
-      width: 100%;
-      object-fit: contain;
-      filter: grayscale(15%) opacity(0.88);
-      transition: filter 0.32s ease;
+    .clients-stage {
+      position: relative;
+      height: 500px;
+      touch-action: pan-y;
+      cursor: grab;
       user-select: none;
+      -webkit-user-select: none;
+    }
+    .clients-stage.is-dragging { cursor: grabbing; }
+    .clients-rope {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
       pointer-events: none;
+      overflow: visible;
     }
-    .marquee-logo-card:hover img {
-      filter: grayscale(0%) opacity(1);
+    .clients-rope path {
+      fill: none;
+      stroke: #b9b2a8;
+      stroke-width: 1.6;
     }
-    @keyframes logoScroll {
-      0%   { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
+    .polaroid {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 250px;
+      padding: 14px 14px 18px;
+      background: #fff;
+      border-radius: 24px;
+      border: 1px solid rgba(0, 0, 0, 0.05);
+      box-shadow:
+        0 22px 40px -14px rgba(120, 90, 60, 0.22),
+        0 4px 12px rgba(0, 0, 0, 0.05);
+      transform-origin: 50% 0;
+      will-change: transform;
     }
+    .polaroid-clip {
+      position: absolute;
+      top: -26px;
+      left: 50%;
+      width: 28px;
+      height: 44px;
+      margin-left: -14px;
+      background: linear-gradient(180deg, #2fd24a 0%, #16b636 100%);
+      border-radius: 6px;
+      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.18);
+      z-index: 2;
+    }
+    .polaroid-clip::after {
+      content: '';
+      position: absolute;
+      top: 8px;
+      left: 50%;
+      width: 10px;
+      height: 10px;
+      margin-left: -5px;
+      background: #fff;
+      border-radius: 50%;
+    }
+    .polaroid-photo {
+      height: 180px;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #f3f1ed;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .polaroid-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      pointer-events: none;
+      -webkit-user-drag: none;
+    }
+    .polaroid-name {
+      margin: 14px 4px 2px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #111;
+      line-height: 1.25;
+    }
+    .polaroid-sub {
+      margin: 0 4px;
+      font-size: 0.86rem;
+      color: #8a8680;
+    }
+    .polaroid-inner {
+      transition: transform 0.35s ease;
+    }
+    .polaroid:hover .polaroid-inner { transform: scale(1.04); }
+
+    @media (max-width: 768px) {
+      .clients-section { padding: 48px 0 24px; }
+      .clients-stage { height: 360px; }
+      .polaroid { width: 180px; padding: 10px 10px 14px; border-radius: 18px; }
+      .polaroid-photo { height: 128px; border-radius: 12px; }
+      .polaroid-name { font-size: 0.95rem; margin-top: 10px; }
+      .polaroid-sub { font-size: 0.75rem; }
+      .polaroid-clip { width: 22px; height: 36px; margin-left: -11px; top: -22px; }
+      .polaroid-clip::after { width: 8px; height: 8px; margin-left: -4px; top: 7px; }
+    }
+    .cf-wa-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      margin: 18px auto 4px; padding: 12px 22px; border-radius: 980px;
+      background: #25d366; color: #fff; font-weight: 600; font-size: 0.95rem; text-decoration: none;
+      box-shadow: 0 6px 20px rgba(37,211,102,.35); transition: transform .2s, box-shadow .2s;
+    }
+    .cf-wa-btn:hover { transform: translateY(-1px); box-shadow: 0 10px 26px rgba(37,211,102,.45); }
   </style>
   <!-- Apple theme override — must stay AFTER inline <style> -->
   <link rel="stylesheet" href="apple-theme.css">
+  <link rel="stylesheet" href="public/css/text-motion.css">
 </head>
 <body>
 
   <!-- NAV -->
   <nav>
-    <a href="index.html" class="logo-link"><img src="https://i.postimg.cc/1321zY27/datazync-logo-transparant.png" alt="DataZync" class="logo-img"></a>
+    <a href="index.html" class="logo-link"><img src="public/images/datazync-logo-round.png" alt="DataZync" class="logo-img"></a>
     <ul class="nav-links">
       <li><a href="about.html">About</a></li>
       <li><a href="#services">Services</a></li>
@@ -1612,89 +1671,215 @@
     </div>
   </section>
 
-  <!-- CLIENT LOGOS MARQUEE -->
-  <section class="clients-section">
+  <!-- CLIENTS: HANGING POLAROID CLOTHESLINE -->
+  <section class="clients-section" aria-label="Trusted by Our Clients">
     <p class="clients-label">Trusted by Our Clients</p>
-    <div class="marquee-outer">
-      <div class="marquee-track">
+    <div class="clients-stage" id="clientsStage">
+      <svg class="clients-rope" aria-hidden="true"><path id="clientsRope"></path></svg>
 
-        <!-- ── Set 1 ── -->
-        <span class="marquee-logo">
-          <div class="marquee-logo-card">
-            <img src="https://i.postimg.cc/B6mTJ7CZ/goto-transparent.png" alt="GoTo" loading="lazy">
-          </div>
-        </span>
-        <span class="marquee-logo">
-          <div class="marquee-logo-card">
-            <img src="https://i.postimg.cc/7LMdkXgC/a-modern-logo-design-for-a-car-wash-show-u-BBIh-GPu-QQm-Y28kat-UBAJw-C2Xq8vg5T4-wc-Os-Bksd-I4w-sd.jpg" alt="Client" loading="lazy">
-          </div>
-        </span>
-        <span class="marquee-logo">
-          <div class="marquee-logo-card">
-            <img src="https://i.postimg.cc/LX976fT6/Chat-GPT-Image-May-1-2026-06-31-11-AM.png" alt="Client" loading="lazy">
-          </div>
-        </span>
-        <span class="marquee-logo">
-          <div class="marquee-logo-card">
-            <img src="https://i.postimg.cc/g0Mtqb7b/Whats-App-Image-2026-04-26-at-2-33-38-PM.jpg" alt="Client" loading="lazy">
-          </div>
-        </span>
-        <span class="marquee-logo">
-          <div class="marquee-logo-card">
-            <img src="https://i.postimg.cc/76HcY7Vw/SK-Homes.png" alt="SK Homes" loading="lazy">
-          </div>
-        </span>
-        <span class="marquee-logo">
-          <div class="marquee-logo-card">
-            <img src="https://i.postimg.cc/9MzdQLpr/SEzee.jpg" alt="SEzee" loading="lazy">
-          </div>
-        </span>
-        <span class="marquee-logo">
-          <div class="marquee-logo-card">
-            <img src="https://i.postimg.cc/1R7PPPfc/ayani-logo.jpg" alt="Ayani" loading="lazy">
-          </div>
-        </span>
-
-        <!-- ── Set 2 (duplicate — seamless loop) ── -->
-        <span class="marquee-logo">
-          <div class="marquee-logo-card">
-            <img src="https://i.postimg.cc/B6mTJ7CZ/goto-transparent.png" alt="GoTo" loading="lazy">
-          </div>
-        </span>
-        <span class="marquee-logo">
-          <div class="marquee-logo-card">
-            <img src="https://i.postimg.cc/7LMdkXgC/a-modern-logo-design-for-a-car-wash-show-u-BBIh-GPu-QQm-Y28kat-UBAJw-C2Xq8vg5T4-wc-Os-Bksd-I4w-sd.jpg" alt="Client" loading="lazy">
-          </div>
-        </span>
-        <span class="marquee-logo">
-          <div class="marquee-logo-card">
-            <img src="https://i.postimg.cc/LX976fT6/Chat-GPT-Image-May-1-2026-06-31-11-AM.png" alt="Client" loading="lazy">
-          </div>
-        </span>
-        <span class="marquee-logo">
-          <div class="marquee-logo-card">
-            <img src="https://i.postimg.cc/g0Mtqb7b/Whats-App-Image-2026-04-26-at-2-33-38-PM.jpg" alt="Client" loading="lazy">
-          </div>
-        </span>
-        <span class="marquee-logo">
-          <div class="marquee-logo-card">
-            <img src="https://i.postimg.cc/76HcY7Vw/SK-Homes.png" alt="SK Homes" loading="lazy">
-          </div>
-        </span>
-        <span class="marquee-logo">
-          <div class="marquee-logo-card">
-            <img src="https://i.postimg.cc/9MzdQLpr/SEzee.jpg" alt="SEzee" loading="lazy">
-          </div>
-        </span>
-        <span class="marquee-logo">
-          <div class="marquee-logo-card">
-            <img src="https://i.postimg.cc/1R7PPPfc/ayani-logo.jpg" alt="Ayani" loading="lazy">
-          </div>
-        </span>
-
+      <!-- One card per client. Edit name / sub text freely; the script clones cards to fill wide screens. -->
+      <div class="polaroid" data-client>
+        <span class="polaroid-clip"></span>
+        <div class="polaroid-inner">
+          <div class="polaroid-photo"><img src="https://i.postimg.cc/B6mTJ7CZ/goto-transparent.png" alt="GoTo logo" loading="lazy"></div>
+          <p class="polaroid-name">GoTo</p>
+          <p class="polaroid-sub">Trusted client partner</p>
+        </div>
+      </div>
+      <div class="polaroid" data-client>
+        <span class="polaroid-clip"></span>
+        <div class="polaroid-inner">
+          <div class="polaroid-photo"><img src="https://i.postimg.cc/7LMdkXgC/a-modern-logo-design-for-a-car-wash-show-u-BBIh-GPu-QQm-Y28kat-UBAJw-C2Xq8vg5T4-wc-Os-Bksd-I4w-sd.jpg" alt="ER Wash logo" loading="lazy"></div>
+          <p class="polaroid-name">ER Wash</p>
+          <p class="polaroid-sub">Trusted client partner</p>
+        </div>
+      </div>
+      <div class="polaroid" data-client>
+        <span class="polaroid-clip"></span>
+        <div class="polaroid-inner">
+          <div class="polaroid-photo"><img src="https://i.postimg.cc/LX976fT6/Chat-GPT-Image-May-1-2026-06-31-11-AM.png" alt="E Media Photography logo" loading="lazy"></div>
+          <p class="polaroid-name">E Media Photography</p>
+          <p class="polaroid-sub">Trusted client partner</p>
+        </div>
+      </div>
+      <div class="polaroid" data-client>
+        <span class="polaroid-clip"></span>
+        <div class="polaroid-inner">
+          <div class="polaroid-photo"><img src="https://i.postimg.cc/g0Mtqb7b/Whats-App-Image-2026-04-26-at-2-33-38-PM.jpg" alt="VYN – Vision Your Next logo" loading="lazy"></div>
+          <p class="polaroid-name">VYN</p>
+          <p class="polaroid-sub">Trusted client partner</p>
+        </div>
+      </div>
+      <div class="polaroid" data-client>
+        <span class="polaroid-clip"></span>
+        <div class="polaroid-inner">
+          <div class="polaroid-photo"><img src="https://i.postimg.cc/76HcY7Vw/SK-Homes.png" alt="SK Homes logo" loading="lazy"></div>
+          <p class="polaroid-name">SK Homes</p>
+          <p class="polaroid-sub">Trusted client partner</p>
+        </div>
+      </div>
+      <div class="polaroid" data-client>
+        <span class="polaroid-clip"></span>
+        <div class="polaroid-inner">
+          <div class="polaroid-photo"><img src="https://i.postimg.cc/9MzdQLpr/SEzee.jpg" alt="Smile Ezee Dentistry logo" loading="lazy"></div>
+          <p class="polaroid-name">Smile Ezee Dentistry</p>
+          <p class="polaroid-sub">Trusted client partner</p>
+        </div>
+      </div>
+      <div class="polaroid" data-client>
+        <span class="polaroid-clip"></span>
+        <div class="polaroid-inner">
+          <div class="polaroid-photo"><img src="https://i.postimg.cc/1R7PPPfc/ayani-logo.jpg" alt="Ayani logo" loading="lazy"></div>
+          <p class="polaroid-name">Ayani</p>
+          <p class="polaroid-sub">Trusted client partner</p>
+        </div>
+      </div>
+      <div class="polaroid" data-client>
+        <span class="polaroid-clip"></span>
+        <div class="polaroid-inner">
+          <div class="polaroid-photo"><img src="public/images/clients/aruvi-cottages.webp" alt="Aruvi Cottages logo" loading="lazy"></div>
+          <p class="polaroid-name">Aruvi Cottages</p>
+          <p class="polaroid-sub">Trusted client partner</p>
+        </div>
+      </div>
+      <div class="polaroid" data-client>
+        <span class="polaroid-clip"></span>
+        <div class="polaroid-inner">
+          <div class="polaroid-photo"><img src="public/images/clients/coolspot-cottage.png" alt="Coolspot Cottage logo" loading="lazy"></div>
+          <p class="polaroid-name">Coolspot Cottage</p>
+          <p class="polaroid-sub">Trusted client partner</p>
+        </div>
+      </div>
+      <div class="polaroid" data-client>
+        <span class="polaroid-clip"></span>
+        <div class="polaroid-inner">
+          <div class="polaroid-photo"><img src="public/images/clients/fun-city.png" alt="Fun City logo" loading="lazy"></div>
+          <p class="polaroid-name">Fun City</p>
+          <p class="polaroid-sub">Trusted client partner</p>
+        </div>
+      </div>
+      <div class="polaroid" data-client>
+        <span class="polaroid-clip"></span>
+        <div class="polaroid-inner">
+          <div class="polaroid-photo"><img src="public/images/clients/praveen-kudil-cottage.webp" alt="Praveen Kudil Cottage logo" loading="lazy"></div>
+          <p class="polaroid-name">Praveen Kudil Cottage</p>
+          <p class="polaroid-sub">Trusted client partner</p>
+        </div>
+      </div>
+      <div class="polaroid" data-client>
+        <span class="polaroid-clip"></span>
+        <div class="polaroid-inner">
+          <div class="polaroid-photo"><img src="public/images/clients/rudvick-uniforms.jpg" alt="Rudvick Uniforms logo" loading="lazy"></div>
+          <p class="polaroid-name">Rudvick Uniforms</p>
+          <p class="polaroid-sub">Trusted client partner</p>
+        </div>
+      </div>
+      <div class="polaroid" data-client>
+        <span class="polaroid-clip"></span>
+        <div class="polaroid-inner">
+          <div class="polaroid-photo"><img src="public/images/clients/tripiday-holidays.jpg" alt="Tripiday Holidays logo" loading="lazy"></div>
+          <p class="polaroid-name">Tripiday Holidays</p>
+          <p class="polaroid-sub">Trusted client partner</p>
+        </div>
+      </div>
+      <div class="polaroid" data-client>
+        <span class="polaroid-clip"></span>
+        <div class="polaroid-inner">
+          <div class="polaroid-photo"><img src="public/images/clients/wings-resort.png" alt="Wings Resort logo" loading="lazy"></div>
+          <p class="polaroid-name">Wings Resort</p>
+          <p class="polaroid-sub">Trusted client partner</p>
+        </div>
       </div>
     </div>
   </section>
+  <script>
+    (function () {
+      var stage = document.getElementById('clientsStage');
+      var rope = document.getElementById('clientsRope');
+      if (!stage || !rope) return;
+
+      var originals = Array.prototype.slice.call(stage.querySelectorAll('[data-client]'));
+      var cards = originals.slice();
+      var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      var W = 0, ROPE_TOP = 0, SAG = 0, SPACING = 0, LOOP = 0;
+      var offset = 0, speed = 38;          // px per second
+      var hovering = false, dragging = false, dragX = 0, dragStartOffset = 0;
+      var last = performance.now();
+
+      function layout() {
+        var mobile = window.innerWidth <= 768;
+        W = stage.clientWidth;
+        ROPE_TOP = mobile ? 30 : 40;
+        SAG = mobile ? 70 : Math.min(150, W * 0.1);
+        SPACING = mobile ? 215 : 300;
+
+        // Clone the set until it covers the screen plus a card on each side
+        while (cards.length * SPACING < W + SPACING * 2) {
+          originals.forEach(function (c) {
+            var clone = c.cloneNode(true);
+            clone.setAttribute('aria-hidden', 'true');
+            stage.appendChild(clone);
+            cards.push(clone);
+          });
+        }
+        LOOP = cards.length * SPACING;
+
+        // Parabolic rope: the quadratic Bezier with control at 2×sag traces y = top + sag·(1 − u²)
+        var ext = SPACING * 2;
+        rope.setAttribute('d',
+          'M ' + (-ext) + ' ' + ropeY(-ext) +
+          ' Q ' + (W / 2) + ' ' + (2 * (ROPE_TOP + SAG) - ropeY(-ext)) +
+          ' ' + (W + ext) + ' ' + ropeY(W + ext));
+      }
+
+      function ropeY(x) {
+        var u = (x - W / 2) / (W / 2);
+        return ROPE_TOP + SAG * (1 - u * u);
+      }
+      function ropeAngle(x) {
+        var slope = -2 * SAG * (x - W / 2) / ((W / 2) * (W / 2));
+        return Math.atan(slope) * 180 / Math.PI;
+      }
+
+      function render(now) {
+        var dt = Math.min(0.05, (now - last) / 1000);
+        last = now;
+        if (!hovering && !dragging && !reduceMotion) offset += speed * dt;
+
+        var t = now / 1000;
+        cards.forEach(function (card, i) {
+          var x = ((i * SPACING + offset) % LOOP + LOOP) % LOOP - SPACING;
+          var cw = card.offsetWidth;
+          var sway = reduceMotion ? 0 : Math.sin(t * 1.3 + i * 1.7) * 1.2;
+          var angle = ropeAngle(x) * 1.15 + sway;
+          card.style.transform =
+            'translate(' + (x - cw / 2) + 'px,' + (ropeY(x) + 4) + 'px) rotate(' + angle + 'deg)';
+          card.style.zIndex = String(1000 - Math.round(Math.abs(x - W / 2)));
+        });
+        requestAnimationFrame(render);
+      }
+
+      stage.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') hovering = true; });
+      stage.addEventListener('pointerleave', function () { hovering = false; });
+
+      stage.addEventListener('pointerdown', function (e) {
+        dragging = true; dragX = e.clientX; dragStartOffset = offset;
+        stage.classList.add('is-dragging');
+        stage.setPointerCapture(e.pointerId);
+      });
+      stage.addEventListener('pointermove', function (e) {
+        if (dragging) offset = dragStartOffset + (e.clientX - dragX);
+      });
+      function endDrag() { dragging = false; stage.classList.remove('is-dragging'); }
+      stage.addEventListener('pointerup', endDrag);
+      stage.addEventListener('pointercancel', endDrag);
+
+      window.addEventListener('resize', layout);
+      layout();
+      requestAnimationFrame(render);
+    })();
+  </script>
 
   <!-- STATS -->
   <div class="stats-strip">
@@ -1911,7 +2096,8 @@
     /* ══════════════════════════════════════
        CONTACT FORM — Apple-style validation
     ══════════════════════════════════════ */
-    (function () {
+    /* Runs after the page is parsed — the form markup sits below this script */
+    document.addEventListener('DOMContentLoaded', function () {
 
       /* ── Field state helper ── */
       var ICON_ERR  = '<svg width="11" height="11" viewBox="0 0 12 12" fill="none"><circle cx="6" cy="6" r="5.5" stroke="#ff3b30"/><path d="M6 3.5v3M6 8.5v.01" stroke="#ff3b30" stroke-width="1.3" stroke-linecap="round"/></svg> ';
@@ -2065,6 +2251,27 @@
         var fi       = document.getElementById('cf-file-hidden');
         var fileName = fi && fi.files && fi.files.length ? fi.files[0].name : '';
 
+        /* Build the WhatsApp message with every detail and open it right away —
+           opening inside the click keeps browsers from blocking it as a pop-up. */
+        var waText =
+          '🚀 *New Free Consultation Request*\n' +
+          '_via datazync website_\n\n' +
+          '👤 *Name:* ' + name + '\n' +
+          '📧 *Email:* ' + email + '\n' +
+          '📱 *Phone:* ' + phone + '\n' +
+          '🏢 *Company:* ' + (company || '—') + '\n' +
+          '🛠️ *Service needed:* ' + service + '\n' +
+          '💰 *Budget:* ' + budget + '\n' +
+          '⏱️ *Timeline:* ' + timeline + '\n' +
+          '📣 *Heard about us via:* ' + (source || '—') + '\n' +
+          (fileName ? '📎 *Attachment:* ' + fileName + ' _(I\'ll send the file in this chat)_\n' : '') +
+          '\n📝 *Project details:*\n' + msg + '\n\n' +
+          '🕒 _Submitted: ' + new Date().toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' }) + '_';
+        var waUrl = 'https://wa.me/917806897800?text=' + encodeURIComponent(waText);
+        var waWin = window.open(waUrl, '_blank');
+        var waLink = document.getElementById('cfWaLink');
+        if (waLink) waLink.href = waUrl;
+
         fetch('https://formsubmit.co/ajax/hello@datazync.com', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
@@ -2078,22 +2285,10 @@
           })
         })
         .catch(function() {
-          cfShowToast('warn', 'Email delivery failed — but your WhatsApp message was sent.');
+          cfShowToast('warn', 'Email copy could not be sent — your details are ready in WhatsApp.');
         })
         .finally(function() {
-          var waText =
-            '🚀 *New Consultation Request — DataZync*\n\n' +
-            '👤 *Name:* ' + name + '\n📧 *Email:* ' + email + '\n📞 *Phone:* ' + phone + '\n' +
-            '🏢 *Company:* ' + (company || '—') + '\n🛠 *Service:* ' + service + '\n' +
-            '💰 *Budget:* ' + budget + '\n⏱ *Timeline:* ' + timeline + '\n' +
-            '📣 *Source:* ' + (source || '—') + '\n' +
-            (fileName ? '📎 *File:* ' + fileName + ' (please send via WhatsApp)\n' : '') +
-            '\n📝 *Message:*\n' + msg;
-
-          setTimeout(function() {
-            window.open('https://wa.me/918072117912?text=' + encodeURIComponent(waText), '_blank');
-          }, 600);
-
+          if (!waWin) cfShowToast('warn', 'Your browser blocked WhatsApp from opening — tap "Open WhatsApp" below.');
           form.style.display = 'none';
           var suc = document.getElementById('cfSuccess');
           if (suc) suc.classList.add('show');
@@ -2123,7 +2318,7 @@
         form.style.display = '';
       });
 
-    })();
+    });
   </script>
 
   <!-- CTA BAND -->
@@ -2151,7 +2346,7 @@
             <div class="ci-icon">📞</div>
             <div>
               <div class="ci-label">Call us</div>
-              <div class="ci-value">+91 80721 17912</div>
+              <div class="ci-value">+91 780 689 7800</div>
             </div>
           </div>
           <div class="contact-info-item">
@@ -2223,7 +2418,7 @@
           <div class="cf-row">
             <div class="cf-group">
               <label class="cf-label" for="cf-phone">Phone Number <span class="req">*</span></label>
-              <input id="cf-phone" type="tel" placeholder="80721 17912">
+              <input id="cf-phone" type="tel" placeholder="780 689 7800">
               <span class="cf-err" id="cfe-phone"></span>
             </div>
             <div class="cf-group">
@@ -2329,8 +2524,12 @@
               <path class="ring-check" d="M14 27 l8 8 l16-16" stroke="#34c759" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </div>
-          <h3 class="cf-success-title">Your request has been submitted successfully!</h3>
-          <p class="cf-success-msg">We'll get back to you within <strong>24 hours</strong>.<br>Check your WhatsApp for a copy of your request.</p>
+          <h3 class="cf-success-title">Almost done — send it on WhatsApp!</h3>
+          <p class="cf-success-msg">WhatsApp has opened with all your details filled in.<br>Just tap <strong>Send</strong> there to share them with us at <strong>+91 780 689 7800</strong>.<br>We'll get back to you within <strong>24 hours</strong>.</p>
+          <a class="cf-wa-btn" id="cfWaLink" href="https://wa.me/917806897800" target="_blank" rel="noopener">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            Open WhatsApp
+          </a>
           <button class="cf-again-btn" id="cfAgainBtn">Send another request</button>
         </div>
       </div>
@@ -2363,7 +2562,7 @@
   <footer>
     <div class="footer-top">
       <div>
-        <a href="index.html"><img src="https://i.postimg.cc/1321zY27/datazync-logo-transparant.png" alt="DataZync" class="footer-logo-img"></a>
+        <a href="index.html"><img src="public/images/datazync-logo-round.png" alt="DataZync" class="footer-logo-img"></a>
         <p class="footer-tagline">Smart Thinking. Digital Execution.</p>
         <div class="social-icons">
           <a href="https://www.instagram.com/worldofrajeshkumar/" target="_blank" rel="noopener" class="social-icon" aria-label="Instagram"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a>
@@ -2403,203 +2602,276 @@
     </div>
   </footer>
 
-<!-- ═══════════════════  CHATBOT WIDGET  ═══════════════════ -->
+<!-- ═══════════════════  WHATSAPP AI ASSISTANT  ═══════════════════ -->
 <style>
-  /* ── Toggle button ── */
-  #zyn-chat-btn {
+  #wa-fab {
     position: fixed; bottom: 28px; right: 28px; z-index: 9999;
-    width: 60px; height: 60px; border-radius: 50%;
-    background: linear-gradient(135deg,#00c6a7 0%,#00a3e0 100%);
-    border: none; cursor: pointer;
+    width: 62px; height: 62px; border-radius: 50%;
+    background: #25d366; border: none; cursor: pointer;
     display: flex; align-items: center; justify-content: center;
-    box-shadow: 0 6px 28px rgba(0,198,167,.5);
-    transition: transform .2s, box-shadow .2s;
+    box-shadow: 0 8px 28px rgba(37, 211, 102, .45);
+    transition: transform .2s ease, box-shadow .2s ease;
   }
-  #zyn-chat-btn:hover { transform: scale(1.08); box-shadow: 0 8px 36px rgba(0,198,167,.65); }
-  #zyn-chat-btn svg { transition: transform .3s; }
-  #zyn-chat-btn.open svg.icon-chat { display:none; }
-  #zyn-chat-btn.open svg.icon-close { display:block !important; }
+  #wa-fab:hover { transform: scale(1.07); box-shadow: 0 10px 34px rgba(37, 211, 102, .6); }
+  #wa-fab::before {
+    content: ''; position: absolute; inset: 0; border-radius: 50%;
+    border: 2px solid #25d366; animation: waRing 2.4s ease-out infinite;
+  }
+  #wa-fab.open::before { display: none; }
+  @keyframes waRing { 0% { transform: scale(1); opacity: .7; } 100% { transform: scale(1.55); opacity: 0; } }
+  #wa-fab .wa-ic-close { display: none; }
+  #wa-fab.open .wa-ic-chat { display: none; }
+  #wa-fab.open .wa-ic-close { display: block; }
+  .wa-fab-tip {
+    position: fixed; bottom: 42px; right: 102px; z-index: 9999;
+    background: #fff; color: #111b21; font: 600 13px/1.2 -apple-system, BlinkMacSystemFont, 'Inter', sans-serif;
+    padding: 9px 14px; border-radius: 18px; box-shadow: 0 6px 22px rgba(0,0,0,.15);
+    opacity: 0; transform: translateX(8px); pointer-events: none;
+    transition: opacity .3s ease, transform .3s ease;
+  }
+  .wa-fab-tip.show { opacity: 1; transform: none; }
 
-  /* ── Panel ── */
-  #zyn-chat-panel {
-    position: fixed; bottom: 100px; right: 28px; z-index: 9998;
-    width: 360px; max-width: calc(100vw - 40px);
-    height: 520px; max-height: calc(100vh - 130px);
-    background: rgba(10,14,24,.94);
-    border: 1px solid rgba(0,198,167,.22);
+  #wa-panel {
+    position: fixed; bottom: 104px; right: 28px; z-index: 9998;
+    width: 390px; max-width: calc(100vw - 32px);
+    height: 640px; max-height: calc(100vh - 128px);
+    display: flex; flex-direction: column; overflow: hidden;
     border-radius: 20px;
-    box-shadow: 0 24px 72px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.04);
-    display: flex; flex-direction: column;
-    transform: translateY(18px) scale(.97); opacity: 0;
-    pointer-events: none;
-    transition: transform .28s cubic-bezier(.34,1.56,.64,1), opacity .22s ease;
-    backdrop-filter: blur(20px);
-    overflow: hidden;
+    background-color: #efeae2;
+    background-image: radial-gradient(rgba(0,0,0,.045) 1px, transparent 1px);
+    background-size: 18px 18px;
+    box-shadow: 0 24px 70px rgba(0,0,0,.35);
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', 'Segoe UI', sans-serif;
+    color: #111b21;
+    transform: translateY(18px) scale(.97); opacity: 0; pointer-events: none;
+    transition: transform .3s cubic-bezier(.34,1.4,.64,1), opacity .22s ease;
   }
-  #zyn-chat-panel.open {
-    transform: translateY(0) scale(1); opacity: 1; pointer-events: all;
+  #wa-panel.open { transform: none; opacity: 1; pointer-events: auto; }
+
+  .wa-hd {
+    flex-shrink: 0; display: flex; align-items: center; gap: 11px;
+    padding: 13px 12px 13px 16px; background: #008069; color: #fff;
+  }
+  .wa-hd-av {
+    width: 42px; height: 42px; border-radius: 50%; background: #fff; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center; overflow: hidden;
+  }
+  .wa-hd-av img { width: 100%; height: 100%; object-fit: cover; }
+  .wa-hd-info { flex: 1; min-width: 0; }
+  .wa-hd-name { font-size: 15.5px; font-weight: 600; display: flex; align-items: center; gap: 5px; }
+  .wa-hd-status { font-size: 12px; opacity: .85; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .wa-hd-btn {
+    width: 34px; height: 34px; border-radius: 50%; border: none; background: transparent;
+    color: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center;
+    transition: background .15s;
+  }
+  .wa-hd-btn:hover { background: rgba(255,255,255,.14); }
+  .wa-progress { height: 3px; background: rgba(0,128,105,.15); flex-shrink: 0; }
+  .wa-progress-bar { height: 100%; width: 0; background: #25d366; transition: width .4s ease; }
+
+  #wa-msgs {
+    flex: 1; overflow-y: auto; padding: 14px 14px 10px;
+    display: flex; flex-direction: column; gap: 6px;
+    scrollbar-width: thin; scrollbar-color: rgba(0,0,0,.18) transparent;
+  }
+  .wa-day {
+    align-self: center; background: #fff; color: #54656f; font-size: 11.5px;
+    padding: 5px 12px; border-radius: 8px; margin-bottom: 6px; box-shadow: 0 1px .5px rgba(11,20,26,.13);
+  }
+  .wa-msg {
+    position: relative; max-width: 84%; padding: 7px 10px 6px; border-radius: 9px;
+    font-size: 14px; line-height: 1.45; box-shadow: 0 1px .5px rgba(11,20,26,.13);
+    animation: waIn .22s ease; word-wrap: break-word;
+  }
+  @keyframes waIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  .wa-msg.bot { align-self: flex-start; background: #fff; border-top-left-radius: 0; }
+  .wa-msg.user { align-self: flex-end; background: #d9fdd3; border-top-right-radius: 0; }
+  .wa-msg.bot.cont, .wa-msg.user.cont { border-radius: 9px; }
+  .wa-msg a { color: #027eb5; }
+  .wa-meta {
+    float: right; margin: 6px -2px -4px 10px; font-size: 11px; color: #667781;
+    display: inline-flex; align-items: center; gap: 3px;
+  }
+  .wa-typing { display: inline-flex; gap: 4px; padding: 4px 2px; }
+  .wa-typing span { width: 7px; height: 7px; border-radius: 50%; background: #8696a0; animation: waDot 1.2s infinite ease-in-out; }
+  .wa-typing span:nth-child(2) { animation-delay: .18s; }
+  .wa-typing span:nth-child(3) { animation-delay: .36s; }
+  @keyframes waDot { 0%, 60%, 100% { transform: translateY(0); opacity: .6; } 30% { transform: translateY(-5px); opacity: 1; } }
+
+  .wa-sum { margin: 4px 0 2px; border-top: 1px solid #e9edef; }
+  .wa-sum-row { display: flex; gap: 8px; padding: 6px 0; border-bottom: 1px solid #f0f2f5; font-size: 13px; }
+  .wa-sum-k { flex: 0 0 42%; color: #667781; }
+  .wa-sum-v { flex: 1; min-width: 0; color: #111b21; font-weight: 500; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .wa-open-link {
+    display: inline-flex; align-items: center; gap: 6px; margin-top: 8px;
+    background: #25d366; color: #fff !important; text-decoration: none;
+    font-weight: 600; font-size: 13px; padding: 8px 14px; border-radius: 18px;
   }
 
-  /* ── Header ── */
-  .zyn-hd {
-    padding: 16px 18px; display: flex; align-items: center; gap: 12px;
-    background: linear-gradient(135deg,rgba(0,198,167,.15),rgba(0,163,224,.1));
-    border-bottom: 1px solid rgba(0,198,167,.12);
-    flex-shrink: 0;
+  #wa-opts {
+    flex-shrink: 0; max-height: 46%; overflow-y: auto;
+    padding: 10px 12px 4px; display: flex; flex-wrap: wrap; gap: 7px;
+    scrollbar-width: thin;
   }
-  .zyn-hd-avatar {
-    width: 42px; height: 42px; border-radius: 50%;
-    background: linear-gradient(135deg,#00c6a7,#00a3e0);
-    display: flex; align-items: center; justify-content: center;
-    font-size: 20px; flex-shrink: 0;
+  #wa-opts:empty { display: none; }
+  #wa-opts.cards { display: grid; grid-template-columns: 1fr 1fr; }
+  #wa-opts.list { display: grid; grid-template-columns: 1fr; }
+  .wa-chip {
+    font: inherit; font-size: 13.5px; font-weight: 500; color: #008069;
+    background: #fff; border: 1px solid rgba(0,128,105,.28); border-radius: 18px;
+    padding: 8px 14px; cursor: pointer; text-align: left;
+    box-shadow: 0 1px .5px rgba(11,20,26,.1);
+    transition: background .15s, transform .15s, border-color .15s;
   }
-  .zyn-hd-info { flex: 1; }
-  .zyn-hd-name { font-size: 14px; font-weight: 700; color: #fff; }
-  .zyn-hd-status { font-size: 11px; color: #00c6a7; display: flex; align-items: center; gap: 5px; margin-top: 2px; }
-  .zyn-hd-status::before {
-    content:''; width:7px; height:7px; border-radius:50%; background:#00c6a7;
-    box-shadow: 0 0 6px #00c6a7; display:inline-block; animation: pulse-dot 1.6s infinite;
-  }
-  @keyframes pulse-dot { 0%,100%{opacity:1} 50%{opacity:.4} }
-  .zyn-close-btn {
-    background: none; border: none; cursor: pointer; color: rgba(255,255,255,.5);
-    padding: 4px; border-radius: 6px; transition: color .15s, background .15s;
-  }
-  .zyn-close-btn:hover { color: #fff; background: rgba(255,255,255,.08); }
+  .wa-chip:hover { background: #f0fdf4; border-color: #25d366; transform: translateY(-1px); }
+  .wa-chip.on { background: #008069; color: #fff; border-color: #008069; }
+  .wa-chip.primary { background: #25d366; color: #fff; border-color: #25d366; font-weight: 600; }
+  .wa-chip.primary:hover { background: #1ebe5b; }
+  .wa-chip.ghost { color: #54656f; border-color: rgba(0,0,0,.12); }
+  .wa-chip.card { border-radius: 12px; padding: 10px 12px; }
+  .wa-chip.card b { display: block; color: #111b21; font-size: 13.5px; font-weight: 600; }
+  .wa-chip.card small { display: block; color: #667781; font-size: 11.5px; margin-top: 2px; font-weight: 400; }
+  .wa-chip.card.wide { grid-column: 1 / -1; }
 
-  /* ── Messages ── */
-  #zyn-messages {
-    flex: 1; overflow-y: auto; padding: 16px;
-    display: flex; flex-direction: column; gap: 10px;
-    scrollbar-width: thin; scrollbar-color: rgba(0,198,167,.3) transparent;
+  .wa-bar { flex-shrink: 0; display: flex; align-items: flex-end; gap: 8px; padding: 8px 10px 10px; }
+  #wa-input {
+    flex: 1; resize: none; border: none; outline: none; background: #fff;
+    border-radius: 22px; padding: 11px 16px; font: inherit; font-size: 14.5px; color: #111b21;
+    max-height: 110px; line-height: 1.35; box-shadow: 0 1px .5px rgba(11,20,26,.13);
   }
-  #zyn-messages::-webkit-scrollbar { width: 4px; }
-  #zyn-messages::-webkit-scrollbar-thumb { background: rgba(0,198,167,.3); border-radius: 2px; }
+  #wa-input:disabled { background: #f7f8fa; color: #8696a0; cursor: not-allowed; }
+  #wa-send {
+    width: 44px; height: 44px; flex-shrink: 0; border-radius: 50%; border: none; cursor: pointer;
+    background: #008069; display: flex; align-items: center; justify-content: center;
+    transition: transform .15s, opacity .15s;
+  }
+  #wa-send:hover { transform: scale(1.06); }
+  #wa-send:disabled { opacity: .45; cursor: not-allowed; transform: none; }
+  #wa-send .ic-mic { display: none; }
+  #wa-send.mic .ic-send { display: none; }
+  #wa-send.mic .ic-mic { display: block; }
+  #wa-send.listening { background: #e53935; animation: waMic 1.2s ease-out infinite; }
+  @keyframes waMic { 0% { box-shadow: 0 0 0 0 rgba(229,57,53,.5); } 100% { box-shadow: 0 0 0 14px rgba(229,57,53,0); } }
+  .wa-cc {
+    flex-shrink: 0; height: 44px; display: flex; align-items: center; gap: 6px;
+    padding: 0 10px 0 12px; border: none; border-radius: 22px; background: #fff; cursor: pointer;
+    font: inherit; font-size: 14px; font-weight: 600; color: #111b21; box-shadow: 0 1px .5px rgba(11,20,26,.13);
+  }
+  .wa-cc[hidden] { display: none; }
+  .wa-cc img, .ios-cty img { width: 22px; height: 16px; border-radius: 3px; object-fit: cover; box-shadow: 0 0 0 1px rgba(0,0,0,.08); }
+  .wa-cc svg { color: #8696a0; }
+  .ios-search {
+    width: 100%; box-sizing: border-box; border: none; outline: none; border-radius: 10px;
+    background: rgba(118,118,128,.12); padding: 9px 12px; font: inherit; font-size: 16px; margin: 6px 0 8px;
+  }
+  .ios-list { max-height: 330px; overflow-y: auto; margin: 0 -16px; }
+  .ios-cty {
+    width: 100%; display: flex; align-items: center; gap: 12px; padding: 11px 18px;
+    border: none; background: none; cursor: pointer; font: inherit; font-size: 16px; color: #000; text-align: left;
+    border-bottom: .5px solid rgba(60,60,67,.18);
+  }
+  .ios-cty:hover { background: rgba(0,0,0,.035); }
+  .ios-cty span { flex: 1; }
+  .ios-cty em { font-style: normal; color: rgba(60,60,67,.6); }
+  .ios-cty.sel em::after { content: '  ✓'; color: #007aff; font-weight: 600; }
 
-  .zyn-msg {
-    max-width: 82%; display: flex; flex-direction: column;
-    animation: msgIn .22s ease;
+  /* ── Apple-style date picker sheet ── */
+  .ios-backdrop {
+    position: absolute; inset: 0; z-index: 5; background: rgba(0,0,0,.28);
+    opacity: 0; transition: opacity .3s ease;
   }
-  @keyframes msgIn { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:none} }
-  .zyn-msg.bot { align-self: flex-start; }
-  .zyn-msg.user { align-self: flex-end; }
-  .zyn-bubble {
-    padding: 10px 14px; border-radius: 16px; font-size: 13.5px; line-height: 1.55;
+  .ios-backdrop.show { opacity: 1; }
+  .ios-sheet {
+    position: absolute; left: 0; right: 0; bottom: 0; z-index: 6;
+    background: rgba(255,255,255,.97); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px);
+    border-radius: 14px 14px 0 0; padding: 8px 16px 18px;
+    transform: translateY(100%); transition: transform .42s cubic-bezier(.32,.72,0,1);
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', sans-serif;
+    box-shadow: 0 -8px 30px rgba(0,0,0,.12);
   }
-  .zyn-msg.bot .zyn-bubble {
-    background: rgba(255,255,255,.07);
-    border: 1px solid rgba(255,255,255,.09);
-    color: rgba(255,255,255,.9);
-    border-bottom-left-radius: 4px;
+  .ios-sheet.show { transform: none; }
+  .ios-grab { width: 36px; height: 5px; border-radius: 3px; background: rgba(60,60,67,.3); margin: 0 auto 10px; }
+  .ios-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
+  .ios-cancel, .ios-title-sm { font-size: 17px; border: none; background: none; padding: 4px 0; }
+  .ios-cancel { color: #007aff; cursor: pointer; }
+  .ios-title-sm { font-weight: 600; color: #000; }
+  .ios-head { display: flex; align-items: center; justify-content: space-between; padding: 10px 4px 8px; }
+  .ios-month { font-size: 17px; font-weight: 600; color: #000; letter-spacing: -.2px; display: flex; align-items: center; gap: 6px; }
+  .ios-month svg { color: #007aff; }
+  .ios-nav { display: flex; gap: 18px; }
+  .ios-nav button {
+    border: none; background: none; color: #007aff; cursor: pointer; padding: 4px 6px;
+    display: flex; align-items: center;
   }
-  .zyn-msg.user .zyn-bubble {
-    background: linear-gradient(135deg,#00c6a7,#00a3e0);
-    color: #fff; border-bottom-right-radius: 4px;
+  .ios-nav button:disabled { color: rgba(60,60,67,.25); cursor: default; }
+  .ios-week, .ios-grid { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; }
+  .ios-week span { font-size: 13px; font-weight: 600; color: rgba(60,60,67,.3); padding: 4px 0 6px; }
+  .ios-grid { row-gap: 4px; }
+  .ios-day {
+    justify-self: center; width: 40px; height: 40px; border-radius: 50%; border: none; background: none;
+    font-size: 20px; font-weight: 400; color: #000; cursor: pointer; letter-spacing: -.3px;
+    font-family: inherit; transition: background .18s, color .18s, transform .18s;
   }
-  .zyn-typing {
-    display: flex; gap: 5px; align-items: center; padding: 12px 14px;
-    background: rgba(255,255,255,.07);
-    border: 1px solid rgba(255,255,255,.09);
-    border-radius: 16px; border-bottom-left-radius: 4px;
-    width: fit-content; align-self: flex-start;
-  }
-  .zyn-typing span {
-    width: 7px; height: 7px; border-radius: 50%; background: rgba(0,198,167,.8);
-    animation: typingBounce 1.2s infinite ease-in-out;
-  }
-  .zyn-typing span:nth-child(2){animation-delay:.2s}
-  .zyn-typing span:nth-child(3){animation-delay:.4s}
-  @keyframes typingBounce { 0%,60%,100%{transform:translateY(0)} 30%{transform:translateY(-7px)} }
+  .ios-day:hover:not(:disabled) { background: rgba(0,122,255,.08); }
+  .ios-day:disabled { color: rgba(60,60,67,.25); cursor: default; }
+  .ios-day.today { color: #007aff; }
+  .ios-day.today:disabled { color: rgba(0,122,255,.45); }
+  .ios-day.sel { background: rgba(0,122,255,.14); color: #007aff; font-weight: 600; transform: scale(1.06); }
+  .ios-foot { text-align: center; font-size: 12.5px; color: rgba(60,60,67,.6); margin-top: 10px; }
 
-  /* ── Quick replies ── */
-  #zyn-quick-wrap {
-    padding: 8px 14px 4px; display: flex; flex-wrap: wrap; gap: 6px;
-    border-top: 1px solid rgba(255,255,255,.06); flex-shrink: 0;
+  @media (max-width: 520px) {
+    #wa-panel {
+      inset: 0; bottom: 0; right: 0; width: 100%; max-width: 100%;
+      height: 100%; max-height: 100%; border-radius: 0;
+    }
+    #wa-fab { bottom: 18px; right: 18px; }
+    #wa-fab.open { display: none; }
+    .wa-fab-tip { display: none; }
   }
-  .zyn-quick-btn {
-    background: rgba(0,198,167,.1); border: 1px solid rgba(0,198,167,.3);
-    color: #00c6a7; border-radius: 20px;
-    padding: 5px 12px; font-size: 12px; cursor: pointer;
-    transition: background .15s, transform .15s;
-    white-space: nowrap;
-  }
-  .zyn-quick-btn:hover { background: rgba(0,198,167,.2); transform: translateY(-1px); }
-
-  /* ── Input bar ── */
-  .zyn-input-bar {
-    padding: 10px 14px 14px; display: flex; gap: 8px; flex-shrink: 0;
-  }
-  #zyn-input {
-    flex: 1; background: rgba(255,255,255,.07);
-    border: 1px solid rgba(255,255,255,.12);
-    border-radius: 24px; padding: 9px 16px;
-    color: #fff; font-size: 13px; outline: none;
-    transition: border-color .2s;
-  }
-  #zyn-input::placeholder { color: rgba(255,255,255,.35); }
-  #zyn-input:focus { border-color: rgba(0,198,167,.5); }
-  #zyn-send-btn {
-    width: 38px; height: 38px; border-radius: 50%; flex-shrink: 0;
-    background: linear-gradient(135deg,#00c6a7,#00a3e0);
-    border: none; cursor: pointer;
-    display: flex; align-items: center; justify-content: center;
-    transition: transform .15s, box-shadow .15s;
-  }
-  #zyn-send-btn:hover { transform: scale(1.08); box-shadow: 0 4px 14px rgba(0,198,167,.4); }
-
-  /* ── WA button ── */
-  .zyn-wa-btn {
-    display: inline-flex; align-items: center; gap: 7px;
-    margin-top: 8px; padding: 8px 14px;
-    background: #25d366; border-radius: 20px;
-    color: #fff; font-size: 12.5px; font-weight: 600;
-    text-decoration: none; transition: opacity .15s;
-  }
-  .zyn-wa-btn:hover { opacity: .88; }
 </style>
 
-<!-- Toggle button -->
-<button id="zyn-chat-btn" aria-label="Open chat">
-  <svg class="icon-chat" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
-  </svg>
-  <svg class="icon-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" style="display:none">
-    <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
-  </svg>
+<button id="wa-fab" aria-label="Chat with DataZync on WhatsApp" aria-controls="wa-panel" aria-expanded="false">
+  <svg class="wa-ic-chat" width="32" height="32" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  <svg class="wa-ic-close" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
 </button>
+<div class="wa-fab-tip" id="wa-fab-tip">Hi 👋 Need help? Chat with us</div>
 
-<!-- Chat panel -->
-<div id="zyn-chat-panel" role="dialog" aria-label="DataZync AI Assistant">
-  <div class="zyn-hd">
-    <div class="zyn-hd-avatar">🤖</div>
-    <div class="zyn-hd-info">
-      <div class="zyn-hd-name">DataZync Assistant</div>
-      <div class="zyn-hd-status">Online · Ready to help</div>
+<div id="wa-panel" role="dialog" aria-label="DataZync WhatsApp Assistant">
+  <div class="wa-hd">
+    <div class="wa-hd-av"><img src="public/images/datazync-logo-round.png" alt=""></div>
+    <div class="wa-hd-info">
+      <div class="wa-hd-name">DataZync Assistant
+        <svg width="15" height="15" viewBox="0 0 24 24" aria-label="Verified"><path fill="#25d366" d="M12 1l2.6 2.3 3.4-.5 1 3.3 3 1.7-1 3.3 1 3.3-3 1.7-1 3.3-3.4-.5L12 23l-2.6-2.3-3.4.5-1-3.3-3-1.7 1-3.3-1-3.3 3-1.7 1-3.3 3.4.5z"/><path d="M8 12.5l2.6 2.6L16.5 9" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="wa-hd-status" id="wa-status">online · replies on WhatsApp +91 780 689 7800</div>
     </div>
-    <button class="zyn-close-btn" id="zyn-close-btn" aria-label="Close chat">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
-        <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
-      </svg>
+    <button class="wa-hd-btn" id="wa-restart" title="Start over" aria-label="Start over">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+    </button>
+    <button class="wa-hd-btn" id="wa-close" title="Close" aria-label="Close chat">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
     </button>
   </div>
-
-  <div id="zyn-messages"></div>
-
-  <div id="zyn-quick-wrap"></div>
-
-  <div class="zyn-input-bar">
-    <input id="zyn-input" type="text" placeholder="Ask me anything…" autocomplete="off" />
-    <button id="zyn-send-btn" aria-label="Send">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-        <line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>
-      </svg>
+  <div class="wa-progress"><div class="wa-progress-bar" id="wa-progress"></div></div>
+  <div id="wa-msgs" aria-live="polite"></div>
+  <div id="wa-opts"></div>
+  <div class="wa-bar">
+    <button type="button" class="wa-cc" id="wa-cc" hidden aria-label="Choose country code"></button>
+    <textarea id="wa-input" rows="1" placeholder="Type a message" aria-label="Message"></textarea>
+    <button id="wa-send" aria-label="Send">
+      <svg class="ic-send" width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+      <svg class="ic-mic" width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5.3-3a5.3 5.3 0 0 1-10.6 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-1.7z"/></svg>
     </button>
   </div>
 </div>
 
 <script>
-(function(){
-  // ── Knowledge base ──────────────────────────────────────────
+(function () {
+  'use strict';
+
+  var WA_NUMBER  = '917806897800';
+  var WA_DISPLAY = '+91 780 689 7800';
+
   var KB = [
     {
       keys: ['hello','hi','hey','good morning','good evening','greetings','howdy','sup'],
@@ -2663,7 +2935,7 @@
     },
     {
       keys: ['contact','reach','email','phone','whatsapp','location','address','where are you'],
-      answer: "Reach us anytime:\n\n📧 <strong>Email:</strong> hello@datazync.com\n📞 <strong>Phone/WhatsApp:</strong> +91 80721 17912\n🏢 <strong>Coimbatore:</strong> No.7, Srisendur Guru Prasad Ave, Kovil Palayam, Coimbatore – 641 107\n📊 <strong>Erode:</strong> No.2/1, 7th Cross, Kumaran Nagar, Rangampalayam, Erode – 638 009\n🌐 Or fill the <strong>Contact Form</strong> on this page!",
+      answer: "Reach us anytime:\n\n📧 <strong>Email:</strong> hello@datazync.com\n📞 <strong>Phone/WhatsApp:</strong> +91 780 689 7800\n🏢 <strong>Coimbatore:</strong> No.7, Srisendur Guru Prasad Ave, Kovil Palayam, Coimbatore – 641 107\n📊 <strong>Erode:</strong> No.2/1, 7th Cross, Kumaran Nagar, Rangampalayam, Erode – 638 009\n🌐 Or fill the <strong>Contact Form</strong> on this page!",
       quick: ['Contact Form','WhatsApp Us','Book Free Call']
     },
     {
@@ -2725,118 +2997,907 @@
     'WhatsApp Us': null
   };
 
-  var panel = document.getElementById('zyn-chat-panel');
-  var btn   = document.getElementById('zyn-chat-btn');
-  var msgs  = document.getElementById('zyn-messages');
-  var input = document.getElementById('zyn-input');
-  var quickWrap = document.getElementById('zyn-quick-wrap');
-  var opened = false;
+  // ── Data ─────────────────────────────────────────────────────
+  var TIME_SLOTS = ['10:00 AM', '11:00 AM', '12:00 PM', '2:00 PM', '3:00 PM', '4:00 PM', '5:00 PM', '6:00 PM'];
+  var MEETING_MODES = ['🎥 Google Meet', '💻 Zoom', '📞 Phone call', '💬 WhatsApp video call', '🏢 In-person (Coimbatore office)'];
 
-  function togglePanel() {
-    opened = !opened;
-    panel.classList.toggle('open', opened);
-    btn.classList.toggle('open', opened);
-    if (opened && msgs.children.length === 0) {
-      setTimeout(function(){ addBotMsg("Hi! 👋 I'm the <strong>DataZync AI Assistant</strong>. Ask me anything about our services, pricing, process, careers, or just say hi!", ['Services','Pricing','Process','Contact Us']); }, 350);
+  var ROLES = [
+    { title: 'Frontend Developer', icon: '🎨', skills: 'React · Next.js · TypeScript · CSS',
+      resp: ['Build responsive, pixel-perfect UIs from Figma designs', 'Create reusable components with React / Next.js', 'Integrate REST & GraphQL APIs', 'Optimise performance, accessibility & SEO'] },
+    { title: 'Backend Developer', icon: '🗄️', skills: 'Node.js · Python · SQL · APIs',
+      resp: ['Design and build secure REST / GraphQL APIs', 'Model databases (PostgreSQL, MongoDB) & write efficient queries', 'Integrate payments, auth, email & WhatsApp services', 'Deploy, monitor and scale services on the cloud'] },
+    { title: 'Full-Stack Developer', icon: '🧩', skills: 'React · Node.js · Databases · Cloud',
+      resp: ['Own features end-to-end — UI, API and database', 'Translate client requirements into working software', 'Write clean, tested and documented code', 'Collaborate in sprints with design & QA'] },
+    { title: 'Mobile App Developer', icon: '📱', skills: 'Flutter · React Native · Android · iOS',
+      resp: ['Build cross-platform apps with Flutter / React Native', 'Integrate APIs, push notifications & payments', 'Ensure smooth performance on Android & iOS', 'Publish and maintain apps on Play Store & App Store'] },
+    { title: 'UI/UX Designer', icon: '✏️', skills: 'Figma · Wireframes · Prototyping',
+      resp: ['Research users and map journeys', 'Design wireframes, prototypes & high-fidelity UI in Figma', 'Maintain design systems & brand consistency', 'Hand off developer-ready specs'] },
+    { title: 'AI / ML Engineer', icon: '🤖', skills: 'Python · LLMs · TensorFlow · PyTorch',
+      resp: ['Build chatbots, automation & LLM-powered features', 'Train and evaluate ML / predictive models', 'Develop data pipelines & model APIs', 'Monitor model quality in production'] },
+    { title: 'Data Analyst / BI Developer', icon: '📊', skills: 'SQL · Power BI · Excel · Python',
+      resp: ['Clean, analyse and model business data', 'Build dashboards in Power BI / Tableau / Looker', 'Turn insights into clear reports for clients', 'Automate recurring reporting'] },
+    { title: 'QA / Test Engineer', icon: '🧪', skills: 'Manual · Automation · Selenium · Postman',
+      resp: ['Write test plans & test cases from requirements', 'Run manual and automated tests (web, mobile, API)', 'Log, track and verify bugs', 'Ensure release quality before every launch'] },
+    { title: 'DevOps / Cloud Engineer', icon: '☁️', skills: 'AWS · Docker · CI/CD · Linux',
+      resp: ['Set up CI/CD pipelines and environments', 'Manage cloud infrastructure on AWS / GCP / Azure', 'Containerise apps with Docker / Kubernetes', 'Handle monitoring, backups & security'] },
+    { title: 'Digital Marketing Executive', icon: '📣', skills: 'SEO · Google & Meta Ads · Social Media',
+      resp: ['Plan and run Google & Meta ad campaigns', 'Improve SEO rankings and website traffic', 'Manage social media calendars & content', 'Track leads, ROI and campaign analytics'] },
+    { title: 'Content Writer / Copywriter', icon: '📝', skills: 'Blogs · Website copy · Social posts',
+      resp: ['Write website copy, blogs and case studies', 'Create engaging social media & ad copy', 'Research tech topics and simplify them', 'Follow SEO best practices'] },
+    { title: 'HR Executive / Talent Acquisition', icon: '🤝', skills: 'Recruitment · Onboarding · HR Ops',
+      resp: ['Source, screen and shortlist candidates', 'Schedule and coordinate interviews', 'Manage onboarding, attendance & HR records', 'Drive employee engagement and HR policies'] },
+    { title: 'Business Development Executive', icon: '💼', skills: 'Sales · Lead generation · CRM',
+      resp: ['Generate and qualify new client leads', 'Pitch our services and run client meetings', 'Prepare proposals & quotations with the tech team', 'Maintain the CRM pipeline and hit targets'] },
+    { title: 'Project Manager / Scrum Master', icon: '🗂️', skills: 'Agile · Jira · Client communication',
+      resp: ['Plan sprints, timelines and deliverables', 'Be the main point of contact for clients', 'Track progress, risks and budgets', 'Coordinate developers, designers & QA'] },
+    { title: 'Internship (Any domain)', icon: '🎓', skills: 'Students & freshers',
+      resp: ['Learn on live client projects with a mentor', 'Tracks: development, design, data, marketing or HR', 'Certificate on completion', 'Chance of a full-time offer'] }
+  ];
+
+  // ── Validation ───────────────────────────────────────────────
+  var YEAR_NOW = new Date().getFullYear();
+  var V = {
+    name: function (v) {
+      if (!/^[\p{L}][\p{L}\p{M} .'-]*$/u.test(v)) return 'Please use letters only for your name — no numbers or symbols 🙂';
+      if (v.replace(/[^\p{L}]/gu, '').length < 2) return 'Please enter your full name 🙂';
+      if (v.length > 60) return 'That name is a bit long — please shorten it.';
+      return null;
+    },
+    email: function (v) {
+      return /^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}$/.test(v) ? null : 'Please enter a valid email address, e.g. name@gmail.com';
+    },
+    text: function (min, what) {
+      return function (v) {
+        if (!/\p{L}/u.test(v)) return 'Please enter ' + what + ' using words 🙂';
+        if (v.replace(/\s+/g, ' ').length < min) return 'Please add a little more detail about ' + what + ' 🙂';
+        if (v.length > 1000) return 'That\'s a bit long — please keep it under 1000 characters.';
+        return null;
+      };
+    },
+    place: function (v) {
+      return /^[\p{L}][\p{L}\p{M} .,'-]{1,49}$/u.test(v) ? null : 'Please enter a valid city name (letters only).';
+    },
+    year: function (v) {
+      if (!/^\d{4}$/.test(v)) return 'Please enter a 4-digit year, e.g. ' + (YEAR_NOW - 1) + '.';
+      if (+v > YEAR_NOW) return 'The passing year can\'t be later than ' + YEAR_NOW + '.';
+      if (+v < 1970) return 'Please enter a year from 1970 onwards.';
+      return null;
+    },
+    url: function (v) {
+      return /^(https?:\/\/)?([\w-]+\.)+[a-z]{2,}(\/\S*)?$/i.test(v) ? null : 'That doesn\'t look like a valid link — e.g. linkedin.com/in/yourname (or tap Skip).';
+    },
+    salary: function (v) {
+      return /\d/.test(v) ? null : 'Please include an amount, e.g. 3 LPA → 4.5 LPA (or tap Skip).';
     }
-    if (opened) input.focus();
+  };
+  function titleCase(v) { return v.replace(/\s+/g, ' ').replace(/(^|[\s.'-])(\p{Ll})/gu, function (m, a, b) { return a + b.toUpperCase(); }); }
+
+  // ── Countries (iso, name, dial code, min/max digits, first-digit rule) ──
+  var COUNTRIES = [
+    ['in', 'India', '91', 10, 10, /^[6-9]/], ['ae', 'United Arab Emirates', '971', 9, 9], ['us', 'United States', '1', 10, 10],
+    ['gb', 'United Kingdom', '44', 10, 10], ['sa', 'Saudi Arabia', '966', 9, 9], ['qa', 'Qatar', '974', 8, 8],
+    ['kw', 'Kuwait', '965', 8, 8], ['om', 'Oman', '968', 8, 8], ['bh', 'Bahrain', '973', 8, 8],
+    ['sg', 'Singapore', '65', 8, 8], ['my', 'Malaysia', '60', 9, 10], ['au', 'Australia', '61', 9, 9],
+    ['ca', 'Canada', '1', 10, 10], ['lk', 'Sri Lanka', '94', 9, 9], ['np', 'Nepal', '977', 10, 10],
+    ['bd', 'Bangladesh', '880', 10, 10], ['mv', 'Maldives', '960', 7, 7], ['nz', 'New Zealand', '64', 8, 10],
+    ['de', 'Germany', '49', 10, 11], ['fr', 'France', '33', 9, 9], ['it', 'Italy', '39', 9, 10],
+    ['es', 'Spain', '34', 9, 9], ['nl', 'Netherlands', '31', 9, 9], ['ie', 'Ireland', '353', 9, 9],
+    ['ch', 'Switzerland', '41', 9, 9], ['se', 'Sweden', '46', 7, 9], ['za', 'South Africa', '27', 9, 9],
+    ['ng', 'Nigeria', '234', 10, 10], ['ke', 'Kenya', '254', 9, 9], ['eg', 'Egypt', '20', 10, 10],
+    ['jp', 'Japan', '81', 10, 10], ['cn', 'China', '86', 11, 11], ['hk', 'Hong Kong', '852', 8, 8],
+    ['id', 'Indonesia', '62', 9, 12], ['ph', 'Philippines', '63', 10, 10], ['th', 'Thailand', '66', 9, 9],
+    ['vn', 'Vietnam', '84', 9, 10], ['br', 'Brazil', '55', 10, 11], ['mx', 'Mexico', '52', 10, 10],
+    ['tr', 'Turkey', '90', 10, 10], ['ru', 'Russia', '7', 10, 10]
+  ].map(function (c) { return { iso: c[0], name: c[1], dial: c[2], min: c[3], max: c[4], re: c[5] || null }; });
+  var cc = COUNTRIES[0];
+  function flag(c) { return '<img src="https://flagcdn.com/w40/' + c.iso + '.png" alt="" loading="lazy">'; }
+
+  function phoneDigits(v) {
+    var d = v.replace(/\D/g, '');
+    if (/^\s*(\+|00)/.test(v)) {
+      if (/^\s*00/.test(v)) d = d.slice(2);
+      // Typed a full international number: switch to the matching country
+      var match = COUNTRIES.filter(function (c) { return d.indexOf(c.dial) === 0; })
+        .sort(function (a, b) { return b.dial.length - a.dial.length; })[0];
+      if (match) { if (match.dial !== cc.dial) setCountry(match); d = d.slice(match.dial.length); }
+    } else if (d.length > cc.max && d.indexOf(cc.dial) === 0) {
+      d = d.slice(cc.dial.length);
+    }
+    if (d.length === cc.max + 1 && d.charAt(0) === '0') d = d.slice(1);
+    return d;
+  }
+  function validatePhone(v) {
+    var d = phoneDigits(v);
+    var len = cc.min === cc.max ? cc.min : cc.min + '–' + cc.max;
+    if (d.length < cc.min || d.length > cc.max) return 'Please enter a valid ' + cc.name + ' number — ' + len + ' digits after +' + cc.dial + '.';
+    if (cc.re && !cc.re.test(d)) return cc.name + ' mobile numbers start with 6, 7, 8 or 9.';
+    if (/^(\d)\1+$/.test(d)) return 'That number doesn\'t look real — please check it.';
+    return null;
+  }
+  function formatPhone(v) {
+    var d = phoneDigits(v);
+    return '+' + cc.dial + ' ' + (cc.iso === 'in' ? d.slice(0, 5) + ' ' + d.slice(5) : d);
   }
 
-  btn.addEventListener('click', togglePanel);
-  document.getElementById('zyn-close-btn').addEventListener('click', function(e){ e.stopPropagation(); togglePanel(); });
+  // ── Step factories ───────────────────────────────────────────
+  function first(d) { return (d.name || '').split(' ')[0] || 'there'; }
 
-  function addUserMsg(text) {
+  function NAME(ask) {
+    return { key: 'name', label: 'Name', icon: '👤', type: 'text', placeholder: 'Your full name',
+      ask: ask || 'First, may I know your <b>full name</b>?',
+      validate: V.name, format: titleCase };
+  }
+  function PHONE() {
+    return { key: 'phone', label: 'WhatsApp', icon: '📱', type: 'tel', placeholder: 'Mobile number',
+      ask: function (d) { return 'Nice to meet you, <b>' + esc(first(d)) + '</b>! 😊 What\'s your <b>WhatsApp number</b>?<br><i>Tap the flag to change the country code.</i>'; },
+      validate: validatePhone, format: formatPhone };
+  }
+  function EMAIL(optional) {
+    return { key: 'email', label: 'Email', icon: '📧', type: 'email', optional: !!optional, placeholder: 'you@example.com',
+      ask: 'Your <b>email address</b>?' + (optional ? ' <i>(optional — tap Skip)</i>' : ''),
+      validate: V.email, format: function (v) { return v.toLowerCase(); } };
+  }
+  function COMPANY(optional, ask) {
+    return { key: 'company', label: 'Company', icon: '🏢', type: 'text', optional: !!optional, placeholder: 'Company / brand name',
+      ask: ask || 'What\'s your <b>company or business name</b>?' + (optional ? ' <i>(Skip if personal)</i>' : ''),
+      validate: function (v) { return /[\p{L}\d]/u.test(v) && v.trim().length >= 2 && v.length <= 80 ? null : 'Please enter a valid company name (2–80 characters).'; } };
+  }
+  function MODE() {
+    return { key: 'mode', label: 'Meeting mode', icon: '🎥', type: 'choice', options: MEETING_MODES,
+      ask: 'How would you like to <b>meet</b>?' };
+  }
+  function DATE(ask) {
+    return { key: 'date', label: 'Date', icon: '📅', type: 'date', ask: ask || 'Pick a <b>date</b> that suits you 👇 (available from tomorrow)' };
+  }
+  function TIME() {
+    return { key: 'time', label: 'Time (IST)', icon: '⏰', type: 'choice', options: TIME_SLOTS,
+      ask: function (d) { return 'Great — <b>' + esc(d.date) + '</b> ✅<br>Which <b>time slot</b> (IST) works best?'; } };
+  }
+
+  var FLOWS = {
+    enquiry: {
+      title: 'Software Project Enquiry', waTitle: '💻 *New Software Project Enquiry*',
+      intro: 'Awesome! Let\'s plan your software 🚀<br>Just a few quick questions — takes about 2 minutes.',
+      steps: [
+        NAME(), PHONE(), EMAIL(true), COMPANY(true),
+        { key: 'industry', label: 'Industry', icon: '🏷️', type: 'choice',
+          ask: 'Which <b>industry</b> is it for?',
+          options: ['Retail / E-commerce', 'Healthcare', 'Education', 'Finance / Fintech', 'Real Estate', 'Travel & Hospitality', 'Logistics', 'Manufacturing', 'Food & Restaurant', 'Startup / Other'] },
+        { key: 'software', label: 'Software needed', icon: '🛠️', type: 'multi',
+          ask: 'What kind of <b>software</b> do you need?<br><i>Pick one or more, then tap Done.</i>',
+          options: ['🌐 Website', '⚙️ Web App / SaaS', '📱 Mobile App (Android / iOS)', '🛒 E-commerce Store', '📇 CRM / ERP / Billing', '🤖 AI / Chatbot / Automation', '📊 Data Analytics & Dashboards', '🎨 UI/UX Design', '☁️ Cloud / DevOps', '✳️ Other'] },
+        { key: 'softwareOther', label: 'Other software', icon: '✍️', type: 'text',
+          skipIf: function (d) { return !/Other/.test(d.software || ''); },
+          ask: 'Tell me a little about the <b>other</b> software you have in mind.', validate: V.text(5, 'the software') },
+        { key: 'stage', label: 'Project stage', icon: '📍', type: 'choice',
+          ask: 'Where are you with this project right now?',
+          options: ['💡 Just an idea', '📝 Requirements ready', '🎨 Designs ready', '🔧 Existing product to upgrade'] },
+        { key: 'features', label: 'Requirements', icon: '📋', type: 'textarea', placeholder: 'Key features / requirements…',
+          ask: 'Briefly describe the <b>main features</b> or the problem to solve.<br><i>e.g. "Booking app with payments, notifications & admin panel"</i>',
+          validate: V.text(10, 'the features') },
+        { key: 'budget', label: 'Budget', icon: '💰', type: 'choice', ask: 'What\'s your approximate <b>budget</b>?',
+          options: ['Under ₹50K', '₹50K – ₹2L', '₹2L – ₹5L', '₹5L – ₹10L', '₹10L+', 'Not sure yet'] },
+        { key: 'timeline', label: 'Timeline', icon: '⏱️', type: 'choice', ask: 'When would you like to <b>launch</b>?',
+          options: ['🚀 ASAP (within 1 month)', '1 – 3 months', '3 – 6 months', 'Flexible'] },
+        MODE(), DATE('Let\'s book a <b>free consultation</b>. Pick a date 👇 (available from tomorrow)'), TIME(),
+        { key: 'source', label: 'Heard about us via', icon: '📣', type: 'choice', optional: true,
+          ask: 'Last one! How did you <b>hear about us</b>? <i>(optional)</i>',
+          options: ['Google Search', 'Instagram', 'LinkedIn', 'Facebook', 'Friend / Referral', 'Other'] }
+      ]
+    },
+    job: {
+      title: 'Job Application', waTitle: '💼 *New Job Application*',
+      intro: 'Great to see you want to join <b>DataZync</b>! 🌟<br>Here are our open roles — tap one to see its responsibilities.',
+      steps: [
+        { key: 'role', label: 'Role', icon: '💼', type: 'role', ask: 'Which <b>role</b> are you interested in?' },
+        NAME('Let\'s get your application started 🙌 What\'s your <b>full name</b>?'), PHONE(), EMAIL(false),
+        { key: 'experience', label: 'Experience', icon: '📈', type: 'choice', ask: 'How much <b>work experience</b> do you have?',
+          options: ['🎓 Fresher', 'Less than 1 year', '1 – 3 years', '3 – 5 years', '5+ years'] },
+        { key: 'skills', label: 'Key skills', icon: '🧠', type: 'textarea', placeholder: 'e.g. React, Node.js, Figma, SEO, Recruitment',
+          ask: 'List your <b>key skills & tools</b>.',
+          validate: V.text(2, 'your skills') },
+        { key: 'qualification', label: 'Qualification', icon: '🎓', type: 'choice', ask: 'Your highest <b>qualification</b>?',
+          options: ['10th / 12th', 'Diploma', 'B.E. / B.Tech', 'B.Sc / BCA', 'B.Com / BBA / BA', 'M.E. / M.Tech', 'MCA / M.Sc', 'MBA', 'Other'] },
+        { key: 'passYear', label: 'Year of passing', icon: '📆', type: 'year', placeholder: 'e.g. ' + (YEAR_NOW - 1),
+          ask: 'Your <b>year of passing</b>? <i>(' + YEAR_NOW + ' or earlier)</i>', validate: V.year },
+        { key: 'city', label: 'Current city', icon: '📍', type: 'text', placeholder: 'e.g. Coimbatore', ask: 'Which <b>city</b> are you currently in?',
+          validate: V.place, format: titleCase },
+        { key: 'workMode', label: 'Work preference', icon: '🏠', type: 'choice', ask: 'Your preferred <b>work mode</b>?',
+          options: ['🏢 Work from office', '🔀 Hybrid', '🏠 Remote', 'Any'] },
+        { key: 'notice', label: 'Notice period', icon: '🗓️', type: 'choice', ask: 'When can you <b>join</b>?',
+          options: ['Immediately', '15 days', '30 days', '60+ days'] },
+        { key: 'salary', label: 'Current → Expected CTC', icon: '💰', type: 'text', optional: true, placeholder: 'e.g. 3 LPA → 4.5 LPA',
+          ask: 'Your <b>current & expected salary</b>? <i>(optional)</i>', validate: V.salary },
+        { key: 'link', label: 'LinkedIn / Portfolio', icon: '🔗', type: 'text', optional: true, placeholder: 'https://…',
+          ask: 'Share your <b>LinkedIn, portfolio or resume link</b> <i>(optional)</i>.<br>You can also attach your resume PDF on WhatsApp afterwards.',
+          validate: V.url, format: function (v) { return /^https?:\/\//i.test(v) ? v : 'https://' + v; } },
+        DATE('Choose a date for your <b>interview</b> 👇 (available from tomorrow)'), TIME()
+      ]
+    },
+    meeting: {
+      title: 'Book a Meeting', waTitle: '📅 *New Meeting Request*',
+      intro: 'Let\'s set up a <b>free 30-minute call</b> with our team 📞',
+      steps: [
+        NAME(), PHONE(), EMAIL(true), COMPANY(true),
+        { key: 'purpose', label: 'Purpose', icon: '🎯', type: 'choice', ask: 'What\'s the meeting <b>about</b>?',
+          options: ['💻 New project discussion', '🖥️ Product / service demo', '💰 Price quotation', '🔍 Existing project review', '🤝 Partnership', 'Other'] },
+        MODE(), DATE(), TIME(),
+        { key: 'notes', label: 'Notes', icon: '📝', type: 'textarea', optional: true, placeholder: 'Agenda, questions, links…',
+          ask: 'Anything we should <b>prepare</b> before the meeting? <i>(optional)</i>', validate: V.text(3, 'the agenda') }
+      ]
+    },
+    support: {
+      title: 'Project Support', waTitle: '🛠️ *New Support Request*',
+      intro: 'Sorry you\'re facing an issue — let\'s get it fixed quickly 🛠️',
+      steps: [
+        NAME(), PHONE(),
+        { key: 'project', label: 'Project / App', icon: '📦', type: 'text', placeholder: 'Project or website name',
+          ask: 'Which <b>project, website or app</b> is this about?',
+          validate: function (v) { return /[\p{L}\d]/u.test(v) && v.trim().length >= 2 ? null : 'Please enter the project or website name.'; } },
+        { key: 'issue', label: 'Request type', icon: '🔖', type: 'choice', ask: 'What kind of <b>help</b> do you need?',
+          options: ['🐞 Bug / Error', '🚨 Website or app down', '✨ New feature / change', '🔧 Maintenance & updates', '🌐 Hosting / Domain / Email', 'Other'] },
+        { key: 'urgency', label: 'Urgency', icon: '⚡', type: 'choice', ask: 'How <b>urgent</b> is it?',
+          options: ['🔴 Critical — business blocked', '🟠 High — this week', '🟢 Normal'] },
+        { key: 'details', label: 'Details', icon: '📝', type: 'textarea', placeholder: 'What happened? Steps, page, error message…',
+          ask: 'Please <b>describe the issue</b> (what happened, where, any error message).',
+          validate: V.text(10, 'the issue') }
+      ]
+    },
+    partner: {
+      title: 'Partnership', waTitle: '🤝 *New Partnership Enquiry*',
+      intro: 'We love collaborating! 🤝 Tell me a bit about your idea.',
+      steps: [
+        NAME(), PHONE(), EMAIL(true), COMPANY(false),
+        { key: 'ptype', label: 'Partnership type', icon: '🔗', type: 'choice', ask: 'What type of <b>partnership</b>?',
+          options: ['Referral / Reseller partner', 'Technology partnership', 'White-label / Outsourcing', 'Dedicated tech team for your company', 'Investment', 'Other'] },
+        { key: 'details', label: 'Details', icon: '📝', type: 'textarea', placeholder: 'Your idea in a few lines…',
+          ask: 'Tell us more about the <b>collaboration</b> you have in mind.', validate: V.text(10, 'the collaboration') },
+        MODE(), DATE(), TIME()
+      ]
+    }
+  };
+
+  var MENU = [
+    { label: '💻 Software Enquiry', sub: 'Website, app, CRM, AI…', act: function () { startFlow('enquiry'); } },
+    { label: '💼 Apply for a Job', sub: 'Dev, design, HR, marketing', act: function () { startFlow('job'); } },
+    { label: '📅 Book a Meeting', sub: 'Free 30-min consultation', act: function () { startFlow('meeting'); } },
+    { label: '🛠️ Project Support', sub: 'For existing clients', act: function () { startFlow('support'); } },
+    { label: '🤝 Partnership', sub: 'Collaborate with us', act: function () { startFlow('partner'); } },
+    { label: '💰 Pricing & Timelines', sub: 'Typical costs & duration', act: function () { userSays('💰 Pricing & Timelines'); showPricing(); } },
+    { label: '❓ Ask a Question', sub: 'Services, process, tech…', act: function () { userSays('❓ Ask a Question'); startAsk(); } },
+    { label: '💬 Chat on WhatsApp', sub: WA_DISPLAY, act: function () { openWA('Hi DataZync! 👋 I\'d like to know more about your services.'); } }
+  ];
+
+  // ── DOM ──────────────────────────────────────────────────────
+  function $(id) { return document.getElementById(id); }
+  var panel = $('wa-panel'), fab = $('wa-fab'), tip = $('wa-fab-tip'), msgs = $('wa-msgs'),
+      opts = $('wa-opts'), input = $('wa-input'), sendBtn = $('wa-send'), bar = $('wa-progress'), ccBtn = $('wa-cc');
+
+  var S = { flow: null, i: 0, data: {}, hist: [], editing: false, ask: false };
+  var opened = false, started = false, queue = Promise.resolve(), lastSender = null;
+
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function nowTime() { return new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }); }
+  function scrollDown() { msgs.scrollTop = msgs.scrollHeight; }
+  var TICKS = '<svg width="16" height="11" viewBox="0 0 16 11"><path fill="#53bdeb" d="M11.07.65l-.66-.53a.48.48 0 0 0-.67.08L4.5 6.7 2.4 4.7a.46.46 0 0 0-.66.02l-.57.6a.45.45 0 0 0 .02.65l2.93 2.78a.6.6 0 0 0 .86-.06l6.15-7.4a.46.46 0 0 0-.06-.64zm4 0l-.66-.53a.48.48 0 0 0-.67.08L8.5 6.7l-.6-.57-.62.77 1.13 1.07a.6.6 0 0 0 .86-.06l6.15-7.4a.46.46 0 0 0-.06-.64z"/></svg>';
+
+  function append(cls, html) {
     var d = document.createElement('div');
-    d.className = 'zyn-msg user';
-    d.innerHTML = '<div class="zyn-bubble">' + escHtml(text) + '</div>';
+    d.className = 'wa-msg ' + cls + (lastSender === cls ? ' cont' : '');
+    lastSender = cls;
+    d.innerHTML = html;
     msgs.appendChild(d);
-    scrollBottom();
+    scrollDown();
+    return d;
   }
 
-  function addBotMsg(html, quickReplies) {
-    var typing = document.createElement('div');
-    typing.className = 'zyn-typing';
-    typing.innerHTML = '<span></span><span></span><span></span>';
-    msgs.appendChild(typing);
-    scrollBottom();
-
-    setTimeout(function(){
-      typing.remove();
-      var d = document.createElement('div');
-      d.className = 'zyn-msg bot';
-      var htmlFormatted = html.replace(/\n/g, '<br>');
-      d.innerHTML = '<div class="zyn-bubble">' + htmlFormatted + '</div>';
-      msgs.appendChild(d);
-      if (quickReplies && quickReplies.length) setQuickReplies(quickReplies);
-      scrollBottom();
-    }, 900 + Math.random()*400);
+  function userSays(text) {
+    append('user', esc(text).replace(/\n/g, '<br>') + '<span class="wa-meta">' + nowTime() + ' ' + TICKS + '</span>');
   }
 
-  function setQuickReplies(list) {
-    quickWrap.innerHTML = '';
-    list.forEach(function(label){
+  // Queue bot messages so each one "types" in order
+  function bot(html) {
+    queue = queue.then(function () {
+      return new Promise(function (resolve) {
+        var t = append('bot', '<span class="wa-typing"><span></span><span></span><span></span></span>');
+        var plain = html.replace(/<[^>]+>/g, '');
+        setTimeout(function () {
+          t.innerHTML = html + '<span class="wa-meta">' + nowTime() + '</span>';
+          scrollDown();
+          resolve();
+        }, 450 + Math.min(plain.length * 7, 750));
+      });
+    });
+    return queue;
+  }
+  function then(fn) { queue = queue.then(function () { fn(); }); return queue; }
+
+  // ── Options & input ──────────────────────────────────────────
+  function clearOptions() { opts.innerHTML = ''; opts.className = ''; }
+
+  function showOptions(list, layout) {
+    clearOptions();
+    if (layout) opts.className = layout;
+    list.forEach(function (o) {
       var b = document.createElement('button');
-      b.className = 'zyn-quick-btn';
-      b.textContent = label;
-      b.addEventListener('click', function(){ handleQuickAction(label); });
-      quickWrap.appendChild(b);
+      b.type = 'button';
+      b.className = 'wa-chip' + (o.cls ? ' ' + o.cls : '') + (o.sub ? ' card' : '');
+      b.innerHTML = o.sub ? '<b>' + esc(o.label) + '</b><small>' + esc(o.sub) + '</small>' : esc(o.label);
+      b.addEventListener('click', function () { o.act(b); });
+      opts.appendChild(b);
+    });
+    opts.scrollTop = 0;
+    scrollDown();
+  }
+
+  var inputMode = 'text';
+  function setInput(enabled, placeholder, mode) {
+    if (!enabled) stopListening();
+    inputMode = mode || 'text';
+    input.disabled = !enabled;
+    sendBtn.disabled = !enabled;
+    input.placeholder = enabled ? (placeholder || 'Type a message') + (SR ? '  ·  or tap 🎤' : '') : 'Tap an option above 👆';
+    input.setAttribute('inputmode', mode === 'tel' ? 'tel' : mode === 'email' ? 'email' : mode === 'year' ? 'numeric' : 'text');
+    ccBtn.hidden = !(enabled && mode === 'tel');
+    updateAction();
+    if (enabled && window.matchMedia('(min-width: 521px)').matches) input.focus();
+  }
+
+  // ── Country code selector ────────────────────────────────────
+  function setCountry(c) {
+    cc = c;
+    ccBtn.innerHTML = flag(c) + '+' + c.dial +
+      '<svg width="10" height="6" viewBox="0 0 10 6"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
+  }
+  setCountry(cc);
+  ccBtn.addEventListener('click', function () {
+    openSheet('Country Code', function (sheet) {
+      sheet.insertAdjacentHTML('beforeend',
+        '<input class="ios-search" type="search" placeholder="Search country or code" aria-label="Search country">' +
+        '<div class="ios-list"></div>');
+      var search = sheet.querySelector('.ios-search'), list = sheet.querySelector('.ios-list');
+      function draw() {
+        var q = search.value.trim().toLowerCase().replace(/^\+/, '');
+        list.innerHTML = '';
+        COUNTRIES.filter(function (c) { return !q || c.name.toLowerCase().indexOf(q) > -1 || c.dial.indexOf(q) === 0; })
+          .forEach(function (c) {
+            var b = document.createElement('button');
+            b.type = 'button'; b.className = 'ios-cty' + (c === cc ? ' sel' : '');
+            b.innerHTML = flag(c) + '<span>' + esc(c.name) + '</span><em>+' + c.dial + '</em>';
+            b.addEventListener('click', function () {
+              setCountry(c); closePicker();
+              setTimeout(function () { input.focus(); }, 300);
+            });
+            list.appendChild(b);
+          });
+        if (!list.children.length) list.innerHTML = '<div class="ios-foot">No matching country</div>';
+      }
+      search.addEventListener('input', draw);
+      draw();
+    });
+  });
+
+  function navOptions() {
+    var extra = [];
+    if (S.hist.length && !S.editing) extra.push({ label: '← Back', cls: 'ghost', act: goBack });
+    extra.push({ label: '🏠 Menu', cls: 'ghost', act: function () { userSays('🏠 Main menu'); mainMenu(); } });
+    return extra;
+  }
+
+  function setProgress() {
+    if (!S.flow) { bar.style.width = '0'; return; }
+    var steps = FLOWS[S.flow].steps;
+    bar.style.width = Math.round((S.i / steps.length) * 100) + '%';
+  }
+
+  // ── Flow engine ──────────────────────────────────────────────
+  function mainMenu() {
+    S = { flow: null, i: 0, data: S.data && S.data.name ? { name: S.data.name, phone: S.data.phone, email: S.data.email } : {}, hist: [], editing: false, ask: false };
+    setProgress();
+    clearOptions();
+    setInput(false);
+    bot('How can I help you today? 👇');
+    then(function () {
+      showOptions(MENU.map(function (m) { return { label: m.label, sub: m.sub, act: function () { m.act(); } }; }), 'cards');
+      setInput(true, 'Or ask a question');
     });
   }
 
-  function handleQuickAction(label) {
-    if (label === 'See Deliver Page')  { window.location.href='deliver.html'; return; }
-    if (label === 'View Careers')      { window.location.href='careers.html'; return; }
-    if (label === 'Contact Form' || label === 'Book Free Call') { togglePanel(); document.getElementById('contact').scrollIntoView({behavior:'smooth'}); document.getElementById('cf-name') && document.getElementById('cf-name').focus(); return; }
-    if (label === 'WhatsApp Us')       { window.open('https://wa.me/918072117912','_blank'); return; }
-    var query = QUICK_ACTIONS[label] || label.toLowerCase();
-    addUserMsg(label);
-    quickWrap.innerHTML = '';
-    processQuery(query);
+  function startFlow(name) {
+    var f = FLOWS[name];
+    var keep = S.data || {};
+    userSays(f.title);
+    S = { flow: name, i: 0, data: {}, hist: [], editing: false, ask: false };
+    // Re-use details the visitor already gave in this chat
+    ['name', 'phone', 'email'].forEach(function (k) { if (keep[k]) S.data[k] = keep[k]; });
+    clearOptions();
+    setInput(false);
+    bot(f.intro);
+    askStep();
   }
 
-  function processQuery(text) {
+  function curStep() { return FLOWS[S.flow].steps[S.i]; }
+
+  function askStep() {
+    var steps = FLOWS[S.flow].steps;
+    // Skip conditional steps, and contact fields already known from this chat
+    while (S.i < steps.length) {
+      var st = steps[S.i];
+      var known = !S.editing && /^(name|phone|email)$/.test(st.key) && S.data[st.key] && S.hist.indexOf(S.i) === -1 && !S.redo;
+      if ((st.skipIf && st.skipIf(S.data)) || known) { S.i++; continue; }
+      break;
+    }
+    setProgress();
+    if (S.i >= steps.length) { showSummary(); return; }
+    var step = curStep();
+    clearOptions();
+    setInput(false);
+    bot(typeof step.ask === 'function' ? step.ask(S.data) : step.ask);
+    then(function () { renderStep(step); });
+  }
+
+  function renderStep(step) {
+    var nav = navOptions();
+    var skip = step.optional ? [{ label: 'Skip ›', cls: 'ghost', act: function () { answer('', 'Skip'); } }] : [];
+
+    if (step.type === 'year') {
+      var years = [];
+      for (var y = YEAR_NOW; y > YEAR_NOW - 6; y--) years.push({ label: String(y), act: (function (y) { return function () { answer(String(y)); }; })(y) });
+      showOptions(years.concat(nav));
+      setInput(true, step.placeholder, 'year');
+      return;
+    }
+    if (step.type === 'text' || step.type === 'tel' || step.type === 'email' || step.type === 'textarea') {
+      showOptions(skip.concat(nav));
+      setInput(true, step.placeholder, step.type);
+      return;
+    }
+    if (step.type === 'choice') {
+      showOptions(step.options.map(function (o) {
+        return { label: o, act: function () { answer(o); } };
+      }).concat(skip, nav));
+      return;
+    }
+    if (step.type === 'multi') {
+      var picked = [];
+      var chips = step.options.map(function (o) {
+        return { label: o, act: function (b) {
+          var k = picked.indexOf(o);
+          if (k === -1) picked.push(o); else picked.splice(k, 1);
+          b.classList.toggle('on', k === -1);
+        } };
+      });
+      chips.push({ label: 'Done ✓', cls: 'primary', act: function () {
+        if (!picked.length) { bot('Please pick at least one option 🙂'); return; }
+        answer(picked.join(', '));
+      } });
+      showOptions(chips.concat(nav));
+      return;
+    }
+    if (step.type === 'role') {
+      showOptions(ROLES.map(function (r) {
+        return { label: r.icon + ' ' + r.title, sub: r.skills, cls: 'wide', act: function () { showRole(r); } };
+      }).concat(nav), 'list');
+      return;
+    }
+    if (step.type === 'date') {
+      showOptions([{ label: '📅 Open calendar', cls: 'primary', act: function () { openPicker(onDate); } }].concat(nav));
+      setTimeout(function () { openPicker(onDate); }, 250);
+    }
+  }
+
+  function onDate(d) {
+    answer(d.toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }));
+  }
+
+  function showRole(r) {
+    userSays(r.icon + ' ' + r.title);
+    clearOptions();
+    bot('<b>' + r.icon + ' ' + esc(r.title) + '</b><br><span style="color:#667781;font-size:12.5px">' + esc(r.skills) +
+        '</span><br><br><b>Roles & responsibilities</b><br>• ' + r.resp.map(esc).join('<br>• '));
+    then(function () {
+      showOptions([
+        { label: '✅ Apply for this role', cls: 'primary', act: function () { answer(r.title, '✅ Apply for ' + r.title); } },
+        { label: '↩ See other roles', cls: 'ghost', act: function () { userSays('↩ See other roles'); renderStep(curStep()); } }
+      ].concat(navOptions()));
+    });
+  }
+
+  function answer(value, shown) {
+    var step = curStep();
+    userSays(shown || value);
+    S.data[step.key] = value && step.format ? step.format(value) : value;
+    clearOptions();
+    if (S.editing) { S.editing = false; showSummary(); return; }
+    S.hist.push(S.i);
+    S.i++;
+    askStep();
+  }
+
+  function goBack() {
+    userSays('← Back');
+    var prev = S.hist.pop();
+    S.i = prev;
+    // re-ask exactly the previous question, even a contact field reused from earlier
+    S.redo = true;
+    askStep();
+    S.redo = false;
+  }
+
+  function filledSteps() {
+    return FLOWS[S.flow].steps.filter(function (st) {
+      return S.data[st.key] && !(st.skipIf && st.skipIf(S.data));
+    });
+  }
+
+  function showSummary() {
+    S.i = FLOWS[S.flow].steps.length;
+    setProgress();
+    setInput(false);
+    var rows = filledSteps().map(function (st) {
+      return '<div class="wa-sum-row"><span class="wa-sum-k">' + st.icon + ' ' + esc(st.label) + '</span><span class="wa-sum-v">' + esc(S.data[st.key]) + '</span></div>';
+    }).join('');
+    bot('Perfect, <b>' + esc(first(S.data)) + '</b>! 🙌 Here\'s a summary:<div class="wa-sum">' + rows + '</div>Shall I send this to our team on WhatsApp?');
+    then(function () {
+      showOptions([
+        { label: '✅ Send on WhatsApp', cls: 'primary', act: submit },
+        { label: '✏️ Edit details', cls: 'ghost', act: editMenu },
+        { label: '🏠 Menu', cls: 'ghost', act: function () { userSays('🏠 Main menu'); mainMenu(); } }
+      ]);
+    });
+  }
+
+  function editMenu() {
+    userSays('✏️ Edit details');
+    bot('Which detail would you like to change?');
+    then(function () {
+      var steps = FLOWS[S.flow].steps;
+      showOptions(filledSteps().map(function (st) {
+        return { label: st.icon + ' ' + st.label, act: function () {
+          userSays('Change ' + st.label);
+          S.editing = true;
+          S.i = steps.indexOf(st);
+          clearOptions();
+          bot(typeof st.ask === 'function' ? st.ask(S.data) : st.ask);
+          then(function () { renderStep(st); });
+        } };
+      }).concat([{ label: '↩ Back to summary', cls: 'ghost', act: function () { userSays('↩ Back to summary'); showSummary(); } }]));
+    });
+  }
+
+  function buildWAText() {
+    var f = FLOWS[S.flow];
+    var lines = [f.waTitle, '_via datazync website assistant_', ''];
+    filledSteps().forEach(function (st) {
+      var v = String(S.data[st.key]);
+      lines.push(st.icon + ' *' + st.label + ':* ' + (v.indexOf('\n') > -1 ? '\n' + v : v));
+    });
+    if (S.flow === 'job') lines.push('', '📎 Resume: attaching in this chat');
+    return lines.join('\n');
+  }
+
+  function openWA(text) {
+    var url = 'https://wa.me/' + WA_NUMBER + (text ? '?text=' + encodeURIComponent(text) : '');
+    window.open(url, '_blank', 'noopener');
+    return url;
+  }
+
+  function submit() {
+    userSays('✅ Send on WhatsApp');
+    clearOptions();
+    var url = openWA(buildWAText());
+    var extra = S.flow === 'job' ? '<br><br>📎 Please <b>attach your resume (PDF)</b> in the WhatsApp chat too.' : '';
+    bot('🎉 Done! WhatsApp is opening with your details filled in — just tap <b>Send</b> there.' + extra +
+        '<br><br>Our team replies within 4 business hours on <b>' + WA_DISPLAY + '</b>.' +
+        '<br><a class="wa-open-link" href="' + esc(url) + '" target="_blank" rel="noopener">Didn\'t open? Tap here</a>');
+    bar.style.width = '100%';
+    then(function () {
+      showOptions([{ label: '🏠 Main menu', cls: 'ghost', act: function () { userSays('🏠 Main menu'); mainMenu(); } }]);
+    });
+  }
+
+  // ── Free-text Q&A ────────────────────────────────────────────
+  function startAsk() {
+    S.ask = true; S.flow = null; setProgress();
+    clearOptions();
+    bot('Sure! Ask me anything about our <b>services, pricing, process, tech stack or careers</b> 💬');
+    then(function () {
+      showOptions([{ label: '🏠 Menu', cls: 'ghost', act: function () { userSays('🏠 Main menu'); mainMenu(); } }]);
+      setInput(true, 'Type your question…');
+    });
+  }
+
+  function showPricing() {
+    [findKB('price'), findKB('how long')].forEach(function (e) { if (e) bot(e.answer.replace(/\n/g, '<br>')); });
+    then(function () {
+      showOptions([
+        { label: '💻 Get an exact quote', cls: 'primary', act: function () { startFlow('enquiry'); } },
+        { label: '📅 Book a Meeting', act: function () { startFlow('meeting'); } },
+        { label: '🏠 Menu', cls: 'ghost', act: function () { userSays('🏠 Main menu'); mainMenu(); } }
+      ]);
+    });
+  }
+
+  function findKB(text) {
     var t = text.toLowerCase();
     for (var i = 0; i < KB.length; i++) {
-      var entry = KB[i];
-      for (var j = 0; j < entry.keys.length; j++) {
-        if (t.indexOf(entry.keys[j]) !== -1) {
-          var html = entry.answer;
-          if (entry.withWA) html += makeWALink();
-          addBotMsg(html, entry.quick || []);
-          return;
-        }
+      for (var j = 0; j < KB[i].keys.length; j++) {
+        var k = KB[i].keys[j];
+        var re = new RegExp('(^|[^a-z])' + k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '([^a-z]|$)');
+        if (re.test(t)) return KB[i];
       }
     }
-    // fallback
-    var html = FALLBACK.answer + (FALLBACK.withWA ? makeWALink() : '');
-    addBotMsg(html, FALLBACK.quick);
+    return null;
   }
 
-  function makeWALink() {
-    return '<br><br><a href="https://wa.me/918072117912" target="_blank" class="zyn-wa-btn">' +
-           '<svg width="15" height="15" viewBox="0 0 24 24" fill="#fff"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>' +
-           ' Chat on WhatsApp</a>';
+  var SPECIAL = {
+    'Book Free Call': function () { startFlow('meeting'); },
+    'View Careers': function () { startFlow('job'); },
+    'Get a Quote': function () { startFlow('enquiry'); },
+    'WhatsApp Us': function () { openWA('Hi DataZync! 👋'); },
+    'Contact Form': function () { closePanel(); var c = $('contact'); if (c) c.scrollIntoView({ behavior: 'smooth' }); },
+    'See Deliver Page': function () { window.location.href = 'deliver.html'; }
+  };
+
+  function answerQuestion(text) {
+    var t = text.toLowerCase();
+    if (/\b(job|career|hiring|vacanc|intern|apply|opening)/.test(t)) {
+      bot('Looking to join us? 🌟 I can take your application right here and share it with our HR team on WhatsApp.');
+      then(function () { showOptions([
+        { label: '💼 Apply for a Job', cls: 'primary', act: function () { startFlow('job'); } },
+        { label: '🏠 Menu', cls: 'ghost', act: function () { userSays('🏠 Main menu'); mainMenu(); } }]); });
+      return;
+    }
+    var e = findKB(t);
+    var quick = e ? e.quick : FALLBACK.quick;
+    bot((e ? e.answer : FALLBACK.answer + ' Chat with us on WhatsApp <b>' + WA_DISPLAY + '</b>.').replace(/\n/g, '<br>'));
+    then(function () {
+      showOptions(quick.map(function (label) {
+        return { label: label, act: function () {
+          if (SPECIAL[label]) { if (label !== 'Book Free Call' && label !== 'View Careers' && label !== 'Get a Quote') userSays(label); SPECIAL[label](); return; }
+          userSays(label);
+          answerQuestion(QUICK_ACTIONS[label] || label);
+        } };
+      }).concat([
+        { label: '📅 Book a Meeting', act: function () { startFlow('meeting'); } },
+        { label: '🏠 Menu', cls: 'ghost', act: function () { userSays('🏠 Main menu'); mainMenu(); } }
+      ]));
+      setInput(true, 'Ask another question…');
+    });
   }
 
+  // ── Send from input ──────────────────────────────────────────
   function send() {
     var text = input.value.trim();
-    if (!text) return;
+    if (!text || input.disabled) return;
     input.value = '';
-    quickWrap.innerHTML = '';
-    addUserMsg(text);
-    processQuery(text);
+    autosize();
+    var step = S.flow && S.i < FLOWS[S.flow].steps.length ? curStep() : null;
+    if (step && /^(text|tel|email|textarea|year)$/.test(step.type)) {
+      var err = step.validate ? step.validate(text) : null;
+      if (err) { userSays(text); bot(err); return; }
+      answer(text);
+      return;
+    }
+    userSays(text);
+    clearOptions();
+    answerQuestion(text);
   }
 
-  input.addEventListener('keydown', function(e){ if(e.key==='Enter') send(); });
-  document.getElementById('zyn-send-btn').addEventListener('click', send);
+  function autosize() { input.style.height = 'auto'; input.style.height = Math.min(input.scrollHeight, 110) + 'px'; }
+  input.addEventListener('input', function () { autosize(); updateAction(); });
+  input.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(); }
+  });
 
-  function scrollBottom() {
-    msgs.scrollTop = msgs.scrollHeight;
+  // ── Voice input (mic) ────────────────────────────────────────
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  var rec = null, listening = false;
+
+  function updateAction() {
+    var micMode = !!SR && !input.disabled && !input.value.trim();
+    sendBtn.classList.toggle('mic', micMode || listening);
+    sendBtn.setAttribute('aria-label', listening ? 'Stop listening' : micMode ? 'Speak your answer' : 'Send');
   }
 
-  function escHtml(s) {
-    return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  // Turn spoken words into the format each question expects
+  function cleanSpeech(t) {
+    t = t.trim();
+    if (inputMode === 'tel' || inputMode === 'year') {
+      var words = { zero: 0, oh: 0, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9 };
+      t = t.toLowerCase().replace(/double (\w+)/g, '$1 $1').replace(/triple (\w+)/g, '$1 $1 $1')
+           .replace(/\b(zero|oh|one|two|three|four|five|six|seven|eight|nine)\b/g, function (w) { return words[w]; })
+           .replace(/^plus/, '+');
+      return (t.charAt(0) === '+' ? '+' : '') + t.replace(/\D/g, '');
+    }
+    if (inputMode === 'email') {
+      return t.toLowerCase().replace(/\s+at\s+|\s*@\s*/g, '@').replace(/\s+dot\s+/g, '.')
+              .replace(/\s+underscore\s+/g, '_').replace(/\s+(dash|hyphen)\s+/g, '-').replace(/\s+/g, '');
+    }
+    var step = S.flow && S.i < FLOWS[S.flow].steps.length ? curStep() : null;
+    if (step && step.key === 'link') {
+      return t.toLowerCase().replace(/\s+dot\s+/g, '.').replace(/\s+slash\s+/g, '/').replace(/\s+/g, '');
+    }
+    return t.charAt(0).toUpperCase() + t.slice(1);
   }
+
+  function startListening() {
+    if (!SR || listening) return;
+    rec = new SR();
+    rec.lang = 'en-IN';
+    rec.interimResults = true;
+    rec.continuous = false;
+    var prevPh = input.placeholder;
+    rec.onstart = function () {
+      listening = true;
+      sendBtn.classList.add('listening');
+      input.placeholder = '🎙️ Listening… speak now';
+      updateAction();
+    };
+    rec.onresult = function (e) {
+      var txt = '';
+      for (var i = 0; i < e.results.length; i++) txt += e.results[i][0].transcript;
+      input.value = cleanSpeech(txt);
+      autosize();
+    };
+    rec.onerror = function (e) {
+      if (e.error === 'not-allowed' || e.error === 'service-not-allowed') {
+        bot('🎤 Microphone access is blocked. Please allow the mic in your browser settings, or just type your answer.');
+      } else if (e.error === 'no-speech') {
+        input.placeholder = 'Didn\'t catch that — tap 🎤 and try again';
+      }
+    };
+    rec.onend = function () {
+      listening = false;
+      sendBtn.classList.remove('listening');
+      if (input.placeholder.indexOf('Listening') > -1) input.placeholder = prevPh;
+      updateAction();
+      if (input.value.trim()) input.focus();
+    };
+    try { rec.start(); } catch (err) { listening = false; updateAction(); }
+  }
+  function stopListening() { if (rec && listening) rec.stop(); }
+
+  sendBtn.addEventListener('click', function () {
+    if (listening) { stopListening(); return; }
+    if (sendBtn.classList.contains('mic')) { startListening(); return; }
+    send();
+  });
+
+  // ── Apple-style date picker ──────────────────────────────────
+  var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  var picker = null;
+
+  function openSheet(title, build) {
+    if (picker) return;
+    var back = document.createElement('div'); back.className = 'ios-backdrop';
+    var sheet = document.createElement('div'); sheet.className = 'ios-sheet';
+    sheet.setAttribute('role', 'dialog'); sheet.setAttribute('aria-label', title);
+    sheet.innerHTML = '<div class="ios-grab"></div><div class="ios-top"><button class="ios-cancel" type="button">Cancel</button>' +
+      '<span class="ios-title-sm">' + esc(title) + '</span><span style="width:52px"></span></div>';
+    panel.appendChild(back); panel.appendChild(sheet);
+    picker = { back: back, sheet: sheet };
+    sheet.querySelector('.ios-cancel').addEventListener('click', closePicker);
+    back.addEventListener('click', closePicker);
+    build(sheet);
+    requestAnimationFrame(function () { requestAnimationFrame(function () { back.classList.add('show'); sheet.classList.add('show'); }); });
+  }
+
+  function openPicker(onPick) {
+    if (picker) return;
+    var today = new Date(); today.setHours(0, 0, 0, 0);
+    var min = new Date(today); min.setDate(min.getDate() + 1);
+    var max = new Date(today); max.setDate(max.getDate() + 90);
+    var view = new Date(min.getFullYear(), min.getMonth(), 1);
+    var selected = null;
+
+    var back = document.createElement('div'); back.className = 'ios-backdrop';
+    var sheet = document.createElement('div'); sheet.className = 'ios-sheet';
+    sheet.setAttribute('role', 'dialog'); sheet.setAttribute('aria-label', 'Choose a date');
+    sheet.innerHTML =
+      '<div class="ios-grab"></div>' +
+      '<div class="ios-top"><button class="ios-cancel" type="button">Cancel</button><span class="ios-title-sm">Select Date</span><span style="width:52px"></span></div>' +
+      '<div class="ios-head"><div class="ios-month"></div><div class="ios-nav">' +
+        '<button type="button" class="ios-prev" aria-label="Previous month"><svg width="12" height="20" viewBox="0 0 12 20"><path d="M10 2L2 10l8 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>' +
+        '<button type="button" class="ios-next" aria-label="Next month"><svg width="12" height="20" viewBox="0 0 12 20"><path d="M2 2l8 8-8 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>' +
+      '</div></div>' +
+      '<div class="ios-week">' + ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'].map(function (w) { return '<span>' + w + '</span>'; }).join('') + '</div>' +
+      '<div class="ios-grid"></div>' +
+      '<div class="ios-foot">Available from tomorrow · times in IST</div>';
+    panel.appendChild(back); panel.appendChild(sheet);
+    picker = { back: back, sheet: sheet };
+
+    var monthEl = sheet.querySelector('.ios-month'), grid = sheet.querySelector('.ios-grid'),
+        prev = sheet.querySelector('.ios-prev'), next = sheet.querySelector('.ios-next');
+
+    function render() {
+      monthEl.innerHTML = MONTHS[view.getMonth()] + ' ' + view.getFullYear() +
+        ' <svg width="8" height="13" viewBox="0 0 8 13"><path d="M1.5 1.5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+      prev.disabled = view <= new Date(min.getFullYear(), min.getMonth(), 1);
+      next.disabled = view >= new Date(max.getFullYear(), max.getMonth(), 1);
+      grid.innerHTML = '';
+      var lead = view.getDay();
+      for (var i = 0; i < lead; i++) grid.appendChild(document.createElement('span'));
+      var days = new Date(view.getFullYear(), view.getMonth() + 1, 0).getDate();
+      for (var d = 1; d <= days; d++) {
+        var date = new Date(view.getFullYear(), view.getMonth(), d);
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = 'ios-day'; b.textContent = d;
+        b.setAttribute('aria-label', date.toDateString());
+        if (date.getTime() === today.getTime()) b.classList.add('today');
+        if (selected && date.getTime() === selected.getTime()) b.classList.add('sel');
+        if (date < min || date > max) b.disabled = true;
+        (function (date, b) {
+          b.addEventListener('click', function () {
+            selected = date;
+            grid.querySelectorAll('.sel').forEach(function (x) { x.classList.remove('sel'); });
+            b.classList.add('sel');
+            setTimeout(function () { closePicker(); onPick(date); }, 260);
+          });
+        })(date, b);
+        grid.appendChild(b);
+      }
+    }
+    prev.addEventListener('click', function () { view = new Date(view.getFullYear(), view.getMonth() - 1, 1); render(); });
+    next.addEventListener('click', function () { view = new Date(view.getFullYear(), view.getMonth() + 1, 1); render(); });
+    sheet.querySelector('.ios-cancel').addEventListener('click', closePicker);
+    back.addEventListener('click', closePicker);
+    render();
+    requestAnimationFrame(function () { requestAnimationFrame(function () { back.classList.add('show'); sheet.classList.add('show'); }); });
+  }
+
+  function closePicker() {
+    if (!picker) return;
+    var p = picker; picker = null;
+    p.back.classList.remove('show'); p.sheet.classList.remove('show');
+    setTimeout(function () { p.back.remove(); p.sheet.remove(); }, 420);
+  }
+
+  // ── Open / close ─────────────────────────────────────────────
+  function openPanel() {
+    opened = true;
+    panel.classList.add('open'); fab.classList.add('open'); fab.setAttribute('aria-expanded', 'true');
+    tip.classList.remove('show');
+    if (!started) {
+      started = true;
+      msgs.innerHTML = '<div class="wa-day">Today</div>';
+      setInput(false);
+      bot('Hi there 👋 Welcome to <b>DataZync</b>!');
+      bot('I\'m your WhatsApp assistant 🤖 Tell me what you need and I\'ll send it straight to our team on WhatsApp <b>' + WA_DISPLAY + '</b>.' +
+          (SR ? '<br><br>🎤 <i>Prefer talking? Tap the mic button to answer by voice.</i>' : ''));
+      mainMenu();
+    }
+  }
+  function closePanel() {
+    opened = false; closePicker();
+    panel.classList.remove('open'); fab.classList.remove('open'); fab.setAttribute('aria-expanded', 'false');
+  }
+
+  fab.addEventListener('click', function () { opened ? closePanel() : openPanel(); });
+  $('wa-close').addEventListener('click', closePanel);
+  $('wa-restart').addEventListener('click', function () {
+    closePicker();
+    userSays('↺ Start over');
+    S.data = {};
+    mainMenu();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape' || !opened) return;
+    if (picker) closePicker(); else closePanel();
+  });
+
+  // Gentle greeting tooltip after a few seconds
+  setTimeout(function () { if (!opened) { tip.classList.add('show'); setTimeout(function () { tip.classList.remove('show'); }, 6000); } }, 4000);
+
+  // Let other buttons on the page open the assistant: <a data-open-assistant="meeting">
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest && e.target.closest('[data-open-assistant]');
+    if (!t) return;
+    e.preventDefault();
+    var flow = t.getAttribute('data-open-assistant');
+    openPanel();
+    if (FLOWS[flow]) then(function () { startFlow(flow); });
+  });
 })();
 </script>
 <!-- ══════════════════════════════════════════════════════════ -->
@@ -2882,5 +3943,6 @@ window.addEventListener('load', function () {
 })();
 </script>
 
+<script src="public/js/text-motion.js"></script>
 </body>
 </html>

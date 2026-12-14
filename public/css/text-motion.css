@@ -1,0 +1,29 @@
+/* ═══════════════════════════════════════════════════════════════
+   TEXT MOTION — split / blur / fold text + scroll reveal
+   Used with public/js/text-motion.js on every page.
+═══════════════════════════════════════════════════════════════ */
+
+.tm-word { display: inline-block; white-space: nowrap; }
+.tm-piece { display: inline-block; will-change: transform, opacity; }
+
+/* Hover lift (split) and refold (fold) use the independent `translate` /
+   `rotate` properties so they never fight the entrance animation. */
+.tm-split .tm-piece { transition: translate .35s cubic-bezier(.22, 1, .36, 1); }
+.tm-fold .tm-piece  { transition: rotate .45s cubic-bezier(.22, 1, .36, 1); transform-origin: 50% 0%; backface-visibility: hidden; }
+.tm-fold .tm-word   { perspective: 700px; }
+
+/* Gradient text that gets split keeps its gradient on every letter */
+.tm-grad-piece {
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Hidden while off-screen, so the animation replays on every entry */
+.tm-out .tm-piece,
+.tm-reveal.tm-out { opacity: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .tm-out .tm-piece,
+  .tm-reveal.tm-out { opacity: 1; }
+}

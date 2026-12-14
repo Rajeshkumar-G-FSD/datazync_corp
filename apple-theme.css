@@ -57,20 +57,27 @@ nav {
 
 /* ── Logo — responsive sizing + blend mode ── */
 .logo-img {
-  height: clamp(44px, 5.5vw, 72px) !important;
-  width: auto !important;
+  height: 44px !important;
+  width: 44px !important;
   object-fit: contain !important;
   display: block !important;
-  max-width: 200px !important;
+  border-radius: 50% !important;
+  box-shadow: 0 0 0 1px rgba(255,255,255,0.06), 0 4px 18px rgba(0,113,227,0.35) !important;
+  transition: transform .45s cubic-bezier(.22,1,.36,1), box-shadow .45s ease !important;
+}
+.logo-link:hover .logo-img {
+  transform: rotate(-8deg) scale(1.06);
+  box-shadow: 0 0 0 1px rgba(255,255,255,0.1), 0 6px 26px rgba(40,200,255,0.5) !important;
 }
 
 /* Footer logo — slightly smaller but still responsive */
 .footer-logo-img {
-  height: clamp(36px, 4vw, 56px) !important;
-  width: auto !important;
+  height: 56px !important;
+  width: 56px !important;
   object-fit: contain !important;
   display: block !important;
-  max-width: 160px !important;
+  border-radius: 50% !important;
+  box-shadow: 0 4px 18px rgba(0,113,227,0.3) !important;
   margin-bottom: 16px !important;
 }
 
@@ -85,15 +92,15 @@ a:has(> .footer-logo-img) {
 /* Tablet */
 @media (max-width: 1024px) {
   nav { height: 60px !important; padding: 0 32px !important; }
-  .logo-img { height: clamp(38px, 6vw, 56px) !important; }
-  .footer-logo-img { height: clamp(32px, 5vw, 48px) !important; }
+  .logo-img { height: 40px !important; width: 40px !important; }
+  .footer-logo-img { height: 50px !important; width: 50px !important; }
 }
 
 /* Mobile */
 @media (max-width: 640px) {
   nav { height: 56px !important; padding: 0 20px !important; }
-  .logo-img { height: 40px !important; max-width: 140px !important; }
-  .footer-logo-img { height: 34px !important; max-width: 120px !important; }
+  .logo-img { height: 36px !important; width: 36px !important; }
+  .footer-logo-img { height: 46px !important; width: 46px !important; }
 }
 
 .nav-links a {
@@ -743,34 +750,6 @@ footer {
 .hero-badge { border-radius: 980px !important; }
 .timeline-progress { background: linear-gradient(180deg, var(--ap-blue), var(--ap-teal)) !important; }
 .step-item.active .step-number { background: var(--ap-blue) !important; box-shadow: 0 0 20px rgba(0,113,227,0.5) !important; }
-
-/* ═══════════════════════════════════════════════
-   CHATBOT WIDGET — Apple blue
-═══════════════════════════════════════════════ */
-#zyn-chat-btn {
-  background: var(--ap-blue) !important;
-  box-shadow: 0 4px 20px rgba(0,113,227,0.4) !important;
-}
-#zyn-chat-btn:hover {
-  box-shadow: 0 8px 32px rgba(0,113,227,0.55) !important;
-}
-.zyn-hd {
-  background: linear-gradient(135deg, rgba(0,113,227,0.12), rgba(52,170,220,0.08)) !important;
-  border-bottom-color: rgba(0,113,227,0.12) !important;
-}
-.zyn-hd-avatar { background: linear-gradient(135deg, var(--ap-blue), var(--ap-teal)) !important; }
-.zyn-hd-status { color: var(--ap-teal) !important; }
-.zyn-hd-status::before { background: var(--ap-teal) !important; box-shadow: 0 0 6px var(--ap-teal) !important; }
-.zyn-msg.user .zyn-bubble { background: linear-gradient(135deg, var(--ap-blue), var(--ap-teal)) !important; }
-.zyn-typing span { background: rgba(0,113,227,0.8) !important; }
-.zyn-quick-btn {
-  background: rgba(0,113,227,0.08) !important;
-  border-color: rgba(0,113,227,0.25) !important;
-  color: var(--ap-blue) !important;
-}
-.zyn-quick-btn:hover { background: rgba(0,113,227,0.16) !important; }
-#zyn-input:focus { border-color: rgba(0,113,227,0.5) !important; }
-#zyn-send-btn { background: var(--ap-blue) !important; }
 
 /* ═══════════════════════════════════════════════
    RESPONSIVE OVERRIDES

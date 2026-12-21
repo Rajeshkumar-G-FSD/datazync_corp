@@ -868,3 +868,29 @@ footer {
   .stt-label { font-size: 9px !important; }
   .stt-line { height: 28px !important; }
 }
+
+/* ── Footer "Areas we serve" strip (all pages) ── */
+.footer-areas { max-width: 1200px; margin: 0 auto; padding: 0 48px 22px; display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 0.8rem; color: var(--ap-lgray, #86868b); }
+.footer-areas span { font-weight: 600; color: rgba(245,245,247,0.85); }
+.footer-areas a { color: var(--ap-lgray, #86868b); text-decoration: none; transition: color .2s; }
+.footer-areas a:hover { color: #f5f5f7; }
+@media (max-width: 900px) { .footer-areas { padding: 0 24px 18px; } }
+
+/* ── Homepage "South India" section ── */
+.si-section { padding: 96px 48px; border-top: 1px solid rgba(255,255,255,0.06); }
+.si-inner { max-width: 1200px; margin: 0 auto; }
+.si-section .section-sub { max-width: 760px; margin-bottom: 40px; }
+.si-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-bottom: 32px; }
+.si-card { display: block; text-decoration: none; color: #f5f5f7; padding: 28px; border-radius: 20px; background: #1d1d1f; border: 1px solid rgba(255,255,255,0.08); transition: transform .25s, border-color .25s; }
+.si-card:hover { transform: translateY(-4px); border-color: rgba(41,151,255,0.45); }
+.si-ic { font-size: 1.7rem; display: block; margin-bottom: 14px; }
+.si-card h3 { font-size: 1.15rem; font-weight: 600; margin-bottom: 8px; }
+.si-card p { color: #a1a1a6; font-size: 0.92rem; line-height: 1.6; }
+.si-more { display: inline-block; margin-top: 14px; color: #2997ff; font-size: 0.88rem; font-weight: 500; }
+.si-cities { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.si-cities a { padding: 8px 16px; border-radius: 980px; border: 1px solid rgba(255,255,255,0.12); color: #d2d2d7; text-decoration: none; font-size: 0.86rem; transition: background .2s, color .2s; }
+.si-cities a:hover { background: rgba(255,255,255,0.08); color: #fff; }
+@media (max-width: 900px) { .si-section { padding: 64px 20px; } .si-grid { grid-template-columns: 1fr; } }
+.footer-seo-links { font-size: 0.8rem; color: #86868b; }
+.footer-seo-links a { color: #86868b; text-decoration: none; }
+.footer-seo-links a:hover { color: #f5f5f7; }

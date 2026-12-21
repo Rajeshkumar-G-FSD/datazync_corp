@@ -52,6 +52,7 @@
   <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
   <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap" rel="stylesheet">
+  <script src="public/js/input-guard.js?v=20261221"></script>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -1002,8 +1003,8 @@
       .footer-links { display: none; }
     }
   </style>
-  <link rel="stylesheet" href="apple-theme.css">
-  <link rel="stylesheet" href="public/css/text-motion.css">
+  <link rel="stylesheet" href="apple-theme.css?v=20261221">
+  <link rel="stylesheet" href="public/css/text-motion.css?v=20261221">
 </head>
 <body>
 
@@ -1398,7 +1399,7 @@
         <div class="form-row">
           <div class="form-group">
             <label class="form-label" for="f-name">Full Name <span class="req">*</span></label>
-            <input class="form-input" id="f-name" type="text" placeholder="e.g. Rajesh Kumar" autocomplete="off">
+            <input class="form-input" id="f-name" type="text" maxlength="50" placeholder="e.g. Rajesh Kumar" autocomplete="off">
             <span class="field-msg" id="msg-name"></span>
           </div>
           <div class="form-group">
@@ -1410,8 +1411,8 @@
 
         <div class="form-row">
           <div class="form-group">
-            <label class="form-label" for="f-phone">Phone Number <span class="req">*</span></label>
-            <input class="form-input" id="f-phone" type="tel" placeholder="+91 780 689 7800" maxlength="15">
+            <label class="form-label" for="f-phone">Mobile Number (+91) <span class="req">*</span></label>
+            <input class="form-input" id="f-phone" type="tel" inputmode="numeric" placeholder="10-digit mobile number">
             <span class="field-msg" id="msg-phone"></span>
           </div>
           <div class="form-group">
@@ -1725,33 +1726,34 @@
       /* ── FORM VALIDATION ── */
       (function () {
         var rules = {
-          'f-name':     { test: function(v){ return /^[A-Za-z\s'-]{2,60}$/.test(v.trim()); },
+          'f-name':     { test: function(v){ v = v.trim(); return /^\p{L}[\p{L}\p{M} .'-]*$/u.test(v) && v.replace(/[^\p{L}]/gu, '').length >= 3 && v.length <= 50; },
                          ok: '✓ Looks good!',
-                         errors: { empty:'Full name is required.', short:'Name must be at least 2 characters.', invalid:'Only letters, spaces, hyphens and apostrophes allowed.' }},
-          'f-email':    { test: function(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()); },
+                         errors: { empty:'Full name is required.', short:'Please enter your full name (at least 3 letters).', invalid:'Name can contain letters only — no numbers or symbols (max 50).' }},
+          'f-email':    { test: function(v){ v = v.trim(); return v.length <= 80 && !/\.\./.test(v) && /^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}$/.test(v); },
                          ok: '✓ Valid email address.',
                          errors: { empty:'Email address is required.', invalid:'Please enter a valid email (e.g. you@example.com).' }},
-          'f-phone':    { test: function(v){ return /^[\+]?[\d\s\-\(\)]{7,15}$/.test(v.trim()); },
-                         ok: '✓ Valid phone number.',
-                         errors: { empty:'Phone number is required.', invalid:'Enter a valid phone number (7–15 digits, +, spaces or dashes).' }},
+          'f-phone':    { test: function(v){ return /^[6-9]\d{9}$/.test(v.trim()) && !/^(\d)\1{9}$/.test(v.trim()); },
+                         ok: '✓ Valid mobile number.',
+                         errors: { empty:'Phone number is required.', invalid:'Enter a valid 10-digit mobile number starting with 6, 7, 8 or 9.' }},
           'f-role':     { test: function(v){ return v !== ''; },
                          ok: '✓ Position selected.',
                          errors: { empty:'Please select the position you are applying for.' }},
           'f-exp':      { test: function(v){ return v !== ''; },
                          ok: '✓ Experience level selected.',
                          errors: { empty:'Please select your experience level.' }},
-          'f-linkedin': { test: function(v){ return /^https?:\/\/(www\.)?linkedin\.com\/in\/[a-zA-Z0-9\-_%]+\/?$/.test(v.trim()); },
+          'f-linkedin': { test: function(v){ return /^(https?:\/\/)?([a-z]{2,3}\.)?linkedin\.com\/in\/[a-zA-Z0-9\-_%]{3,100}\/?$/i.test(v.trim()); },
                          ok: '✓ Valid LinkedIn URL.',
                          errors: { empty:'LinkedIn URL is required.', invalid:'Enter a valid LinkedIn profile URL (e.g. https://linkedin.com/in/yourname).' }},
-          'f-cover':    { test: function(v){ return v.trim().length >= 50; },
+          'f-cover':    { test: function(v){ v = v.trim(); return v.length >= 50 && v.length <= 2000 && /\p{L}{2,}/u.test(v); },
                          ok: '✓ Message looks great!',
-                         errors: { empty:'Cover letter is required.', short:'Please write at least 50 characters.' }}
+                         errors: { empty:'Cover letter is required.', short:'Please write at least 50 characters.', invalid:'Please write your message in words (max 2000 characters).' }}
         };
 
         function getError(id, val) {
           var r = rules[id];
           if (!val || val.trim() === '') return r.errors.empty || 'This field is required.';
-          if (id === 'f-name' && val.trim().length < 2) return r.errors.short;
+          if (id === 'f-name' && /^[\p{L}\p{M} .'-]+$/u.test(val.trim()) && val.replace(/[^\p{L}]/gu, '').length < 3) return r.errors.short;
+          if (id === 'f-phone' && /^\d+$/.test(val.trim()) && val.trim().length !== 10) return 'Mobile number must be exactly 10 digits (' + val.trim().length + '/10).';
           if (id === 'f-cover' && val.trim().length < 50) return r.errors.short;
           if (!r.test(val)) return r.errors.invalid || 'Invalid value.';
           return null;
@@ -1786,6 +1788,14 @@
             if (el.classList.contains('invalid') || el.classList.contains('valid')) validateField(id);
           });
         });
+
+        /* Block invalid characters while typing / pasting */
+        if (window.InputGuard) {
+          [['f-name','name'],['f-email','email'],['f-phone','phone'],['f-linkedin','url'],['f-cover','text',{max:2000}]].forEach(function (g) {
+            InputGuard.attach(document.getElementById(g[0]), g[1], function (msg) { setFieldState(g[0], 'invalid', msg); }, g[2]);
+          });
+        }
+
 
         /* File upload */
         var fileDrop = document.getElementById('fileDrop');
@@ -1905,6 +1915,6 @@
 })();
 </script>
 
-<script src="public/js/text-motion.js"></script>
+<script src="public/js/text-motion.js?v=20261221"></script>
 </body>
 </html>

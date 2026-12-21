@@ -1982,8 +1982,8 @@
     .cf-wa-btn:hover { transform: translateY(-1px); box-shadow: 0 10px 26px rgba(37,211,102,.45); }
   </style>
   <!-- Apple theme override — must stay AFTER inline <style> -->
-  <link rel="stylesheet" href="apple-theme.css">
-  <link rel="stylesheet" href="public/css/text-motion.css">
+  <link rel="stylesheet" href="apple-theme.css?v=20261221">
+  <link rel="stylesheet" href="public/css/text-motion.css?v=20261221">
 </head>
 <body>
 
@@ -2498,19 +2498,42 @@
       /* ── Validation rules ── */
       var RULES = {
         'cf-name': function(v) {
-          if (!v || !v.trim()) return 'Your full name is required.';
-          if (!/^[A-Za-z\s'.'\-]{3,60}$/.test(v.trim())) return 'Letters and spaces only (min 3 characters).';
+          v = (v || '').trim();
+          if (!v) return 'Your full name is required.';
+          if (!/^[\p{L}\p{M} .'-]+$/u.test(v)) return 'Name can contain letters only — no numbers or symbols.';
+          if (!/^\p{L}/u.test(v)) return 'Name must start with a letter.';
+          if (v.replace(/[^\p{L}]/gu, '').length < 3) return 'Please enter your full name (at least 3 letters).';
+          if (v.length > 50) return 'Name can be at most 50 characters.';
           return null;
         },
         'cf-email': function(v) {
-          if (!v || !v.trim()) return 'Email address is required.';
-          if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim())) return 'Enter a valid email — e.g. you@company.com';
+          v = (v || '').trim();
+          if (!v) return 'Email address is required.';
+          if (/\s/.test(v)) return 'Email cannot contain spaces.';
+          if (!/^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}$/.test(v) || /\.\./.test(v))
+            return 'Enter a valid email — e.g. you@company.com';
+          if (v.length > 80) return 'Email can be at most 80 characters.';
           return null;
         },
         'cf-phone': function(v) {
-          if (!v || !v.trim()) return 'Phone number is required.';
+          var d = (v || '').replace(/\D/g, '');
+          if (!d) return 'Phone number is required.';
           var iti = window._cfIti;
+          var india = !iti || (iti.getSelectedCountryData() || {}).iso2 === 'in';
+          if (india) {
+            if (d.length !== 10) return 'Mobile number must be exactly 10 digits (' + d.length + '/10).';
+            if (!/^[6-9]/.test(d)) return 'Indian mobile numbers start with 6, 7, 8 or 9.';
+            if (/^(\d)\1{9}$/.test(d)) return 'That number doesn\'t look real — please check it.';
+            return null;
+          }
           if (iti && !iti.isValidNumber()) return 'Enter a valid number for the selected country.';
+          return null;
+        },
+        'cf-company': function(v) {
+          v = (v || '').trim();
+          if (!v) return null; // optional
+          if (!/\p{L}/u.test(v)) return 'Company name must contain letters.';
+          if (v.length < 2) return 'Company name is too short.';
           return null;
         },
         'cf-service': function(v) {
@@ -2526,8 +2549,11 @@
           return null;
         },
         'cf-msg': function(v) {
-          if (!v || !v.trim()) return 'Please describe your project.';
-          if (v.trim().length < 20) return 'Please write at least 20 characters (' + v.trim().length + '/20).';
+          v = (v || '').trim();
+          if (!v) return 'Please describe your project.';
+          if (!/\p{L}{2,}/u.test(v)) return 'Please describe your project in words.';
+          if (v.length < 20) return 'Please write at least 20 characters (' + v.length + '/20).';
+          if (v.length > 1000) return 'Please keep it under 1000 characters (' + v.length + '/1000).';
           return null;
         }
       };
@@ -2535,24 +2561,43 @@
       var OK_MSG = {
         'cf-name': 'Looks great!', 'cf-email': 'Valid email.', 'cf-phone': 'Valid number.',
         'cf-service': 'Service selected.', 'cf-budget': 'Budget noted.',
-        'cf-timeline': 'Timeline noted.', 'cf-msg': 'Message noted.'
+        'cf-timeline': 'Timeline noted.', 'cf-msg': 'Message noted.', 'cf-company': 'Company noted.'
       };
 
       function validateField(id) {
         var el = document.getElementById(id); if (!el) return true;
+        if (id === 'cf-company' && !el.value.trim()) { setField(id, null); return true; }
         var err = RULES[id] ? RULES[id](el.value) : null;
         if (err) { setField(id, 'err', err); return false; }
         setField(id, 'ok', OK_MSG[id] || '');
         return true;
       }
+      window.cfValidateField = validateField;
 
       var ALL_FIELDS = Object.keys(RULES);
+
       ALL_FIELDS.forEach(function(id) {
         var el = document.getElementById(id); if (!el) return;
         el.addEventListener('blur',   function() { if (el.value || el.classList.contains('v-err')) validateField(id); });
         el.addEventListener('input',  function() { if (el.classList.contains('v-ok') || el.classList.contains('v-err')) validateField(id); });
         el.addEventListener('change', function() { if (el.classList.contains('v-ok') || el.classList.contains('v-err')) validateField(id); });
       });
+
+      /* ── Block invalid characters while typing / pasting ── */
+      if (window.InputGuard) {
+        var guard = function (id, kind, opts) {
+          InputGuard.attach(document.getElementById(id), kind, function (msg) { setField(id, 'err', msg); }, opts);
+        };
+        guard('cf-name', 'name');
+        guard('cf-email', 'email');
+        guard('cf-company', 'company');
+        guard('cf-msg', 'text', { max: 1000 });
+        guard('cf-phone', 'phone', { max: function () {
+          var iti = window._cfIti;
+          return !iti || (iti.getSelectedCountryData() || {}).iso2 === 'in' ? 10 : 15;
+        } });
+      }
+
 
       /* ── File upload validation ── */
       (function() {
@@ -2694,47 +2739,186 @@
     });
   </script>
 
-  <!-- ═══ SOUTH INDIA / SEO SECTION ═══ -->
+  <!-- ═══ SOUTH INDIA / SEO SECTION — stacked-card scroll ═══ -->
+  <style>
+    .si-section{position:relative;padding:120px 48px 80px;background:radial-gradient(ellipse 70% 40% at 50% 0%,rgba(41,151,255,.10),transparent 70%),#000;border-top:1px solid rgba(255,255,255,.06)}
+    .si-inner{max-width:1180px;margin:0 auto}
+    .si-head{text-align:center;max-width:860px;margin:0 auto 64px}
+    .si-eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.74rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#5ac8fa;border:1px solid rgba(90,200,250,.28);background:rgba(90,200,250,.06);border-radius:980px;padding:7px 16px;margin-bottom:22px}
+    .si-eyebrow i{width:6px;height:6px;border-radius:50%;background:#30d158;box-shadow:0 0 10px #30d158}
+    .si-title{font-size:clamp(2rem,4.4vw,3.6rem);font-weight:700;letter-spacing:-.035em;line-height:1.06;color:#f5f5f7;margin:0 0 18px}
+    .si-title em{font-style:normal;background:linear-gradient(135deg,#2997ff,#5ac8fa);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+    .si-lead{font-size:clamp(1rem,1.4vw,1.15rem);color:#a1a1a6;line-height:1.65;margin:0}
+
+    /* stack */
+    .si-stack{position:relative;display:flex;flex-direction:column;gap:28px;padding-bottom:40px}
+    .si-card{position:sticky;top:calc(96px + var(--i) * 18px);text-decoration:none;color:inherit;display:block;transform-origin:50% 0}
+    .si-card-in{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:stretch;min-height:440px;padding:44px;border-radius:30px;overflow:hidden;
+      background:linear-gradient(160deg,#1c1c1f 0%,#111114 100%);border:1px solid rgba(255,255,255,.09);
+      box-shadow:0 -10px 40px rgba(0,0,0,.55),0 30px 60px -30px rgba(0,0,0,.8);
+      transform:scale(var(--s,1));filter:brightness(var(--b,1));transition:border-color .3s;will-change:transform,filter}
+    .si-card-in::before{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 60% 70% at 100% 0%,var(--glow),transparent 65%)}
+    .si-card:hover .si-card-in{border-color:rgba(255,255,255,.18)}
+    .si-c1{--glow:rgba(48,209,88,.16);--acc:#30d158}
+    .si-c2{--glow:rgba(255,159,10,.16);--acc:#ff9f0a}
+    .si-c3{--glow:rgba(41,151,255,.18);--acc:#2997ff}
+    .si-copy{position:relative;display:flex;flex-direction:column}
+    .si-num{display:flex;align-items:center;gap:12px;font-size:.78rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--acc);margin-bottom:22px}
+    .si-num b{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:color-mix(in srgb,var(--acc) 14%,transparent);border:1px solid color-mix(in srgb,var(--acc) 35%,transparent);font-size:.9rem;letter-spacing:0}
+    .si-card h3{font-size:clamp(1.5rem,2.6vw,2.2rem);font-weight:700;letter-spacing:-.025em;line-height:1.12;color:#f5f5f7;margin:0 0 14px}
+    .si-card p{color:#a1a1a6;font-size:1rem;line-height:1.65;margin:0 0 22px;max-width:520px}
+    .si-list{list-style:none;padding:0;margin:0 0 28px;display:grid;gap:10px}
+    .si-list li{display:flex;gap:10px;align-items:flex-start;color:#d2d2d7;font-size:.94rem}
+    .si-list li::before{content:'';flex:0 0 18px;height:18px;margin-top:2px;border-radius:50%;background:color-mix(in srgb,var(--acc) 18%,transparent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/11px no-repeat}
+    .si-cta{margin-top:auto;display:inline-flex;align-items:center;gap:10px;align-self:flex-start;padding:13px 22px;border-radius:980px;background:#f5f5f7;color:#000;font-weight:600;font-size:.92rem;transition:transform .25s,gap .25s}
+    .si-card:hover .si-cta{gap:14px;transform:translateY(-2px)}
+    /* visual panel */
+    .si-visual{position:relative;border-radius:22px;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));border:1px solid rgba(255,255,255,.07);padding:26px;display:flex;flex-direction:column;justify-content:center;gap:14px;overflow:hidden}
+    .si-visual h4{margin:0 0 4px;font-size:.72rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#86868b}
+    .si-tags{display:flex;flex-wrap:wrap;gap:8px}
+    .si-tags span{padding:7px 13px;border-radius:980px;font-size:.82rem;color:#e8e8ed;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.09)}
+    .si-tags span.hot{color:#000;background:var(--acc);border-color:transparent;font-weight:600}
+    .si-metric{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:6px}
+    .si-metric div{border-radius:14px;padding:14px;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.06)}
+    .si-metric strong{display:block;font-size:1.05rem;color:#f5f5f7;font-weight:700;letter-spacing:-.01em}
+    .si-metric small{font-size:.74rem;color:#86868b}
+    /* city strip */
+    .si-cities-wrap{margin-top:40px;text-align:center}
+    .si-cities-wrap h4{font-size:.74rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#86868b;margin:0 0 16px}
+    .si-cities{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+    .si-cities a{padding:9px 18px;border-radius:980px;border:1px solid rgba(255,255,255,.12);color:#d2d2d7;text-decoration:none;font-size:.88rem;transition:background .2s,color .2s,border-color .2s}
+    .si-cities a:hover{background:rgba(41,151,255,.12);border-color:rgba(41,151,255,.5);color:#fff}
+    .si-cities a.more{background:#2997ff;border-color:#2997ff;color:#fff;font-weight:600}
+    @media (max-width:900px){
+      .si-section{padding:80px 16px 56px}
+      .si-head{margin-bottom:40px}
+      .si-card{top:calc(78px + var(--i) * 12px)}
+      .si-card-in{grid-template-columns:1fr;gap:22px;padding:26px 22px;min-height:0;border-radius:24px}
+      .si-visual{padding:18px}
+      .si-list{margin-bottom:22px}
+      .si-metric{display:none}
+      .si-tags span{padding:6px 11px;font-size:.78rem}
+    }
+    @media (prefers-reduced-motion:reduce){.si-card-in{transform:none!important;filter:none!important}}
+  </style>
   <section class="si-section" id="south-india" aria-labelledby="si-title">
     <div class="si-inner">
-      <p class="section-label">Coimbatore · Erode · All of South India</p>
-      <h2 class="section-title" id="si-title">Software, websites &amp; digital marketing across <span style="background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;">South India</span></h2>
-      <p class="section-sub">DataZync is headquartered in Coimbatore with an office in Erode, and works with businesses in every major South Indian city — plus hotels, resorts and homestays in the hill stations.</p>
-      <div class="si-grid">
-        <a class="si-card" href="hospitality-website-booking.html">
-          <span class="si-ic" aria-hidden="true">🏨</span>
-          <h3>Hotel &amp; resort booking websites</h3>
-          <p>Direct-booking websites with live availability, UPI payments and WhatsApp alerts for Ooty, Kodaikanal, Munnar, Coorg, Wayanad and more.</p>
-          <span class="si-more">Hospitality websites →</span>
+      <div class="si-head">
+        <span class="si-eyebrow"><i></i>Coimbatore · Erode · All of South India</span>
+        <h2 class="si-title" id="si-title">Software, websites &amp; digital marketing across <em>South India</em></h2>
+        <p class="si-lead">Headquartered in Coimbatore with an office in Erode, DataZync works with businesses in every major South Indian city — and with hotels, resorts and homestays across the hill stations.</p>
+      </div>
+
+      <div class="si-stack" data-no-motion>
+        <a class="si-card si-c1" style="--i:0" href="hospitality-website-booking.html">
+          <div class="si-card-in">
+            <div class="si-copy">
+              <div class="si-num"><b>01</b>Hospitality</div>
+              <h3>Hotel &amp; resort booking websites</h3>
+              <p>Direct-booking websites that fill rooms without OTA commissions — built for hill-station resorts, cottages, homestays and villas.</p>
+              <ul class="si-list">
+                <li>Live room availability &amp; booking engine</li>
+                <li>UPI, card &amp; net-banking payments</li>
+                <li>WhatsApp booking alerts &amp; OTA sync</li>
+              </ul>
+              <span class="si-cta">Hospitality websites →</span>
+            </div>
+            <div class="si-visual" aria-hidden="true">
+              <h4>Popular destinations</h4>
+              <div class="si-tags"><span class="hot">Ooty</span><span class="hot">Kodaikanal</span><span class="hot">Munnar</span><span>Coonoor</span><span>Kotagiri</span><span>Coorg</span><span>Wayanad</span><span>Yercaud</span><span>Valparai</span><span>Thekkady</span><span>Vagamon</span><span>Chikmagalur</span><span>Alleppey</span><span>Pondicherry</span></div>
+              <div class="si-metric"><div><strong>Direct</strong><small>bookings</small></div><div><strong>UPI</strong><small>payments</small></div><div><strong>24×7</strong><small>WhatsApp alerts</small></div></div>
+            </div>
+          </div>
         </a>
-        <a class="si-card" href="digital-marketing-agency.html">
-          <span class="si-ic" aria-hidden="true">📣</span>
-          <h3>Digital marketing &amp; lead generation</h3>
-          <p>Meta Ads, Google Ads, SEO, cinematic videos, reels and social media management — with every lead sent to WhatsApp.</p>
-          <span class="si-more">Digital marketing →</span>
+
+        <a class="si-card si-c2" style="--i:1" href="digital-marketing-agency.html">
+          <div class="si-card-in">
+            <div class="si-copy">
+              <div class="si-num"><b>02</b>Digital marketing</div>
+              <h3>Ads, reels &amp; lead generation</h3>
+              <p>Performance campaigns and scroll-stopping content that turn attention into enquiries — with every lead delivered to your WhatsApp.</p>
+              <ul class="si-list">
+                <li>Meta Ads (Facebook &amp; Instagram) and Google Ads</li>
+                <li>Cinematic brand videos &amp; Instagram reels</li>
+                <li>SEO, Google Business Profile &amp; social media</li>
+              </ul>
+              <span class="si-cta">Digital marketing →</span>
+            </div>
+            <div class="si-visual" aria-hidden="true">
+              <h4>What we run</h4>
+              <div class="si-tags"><span class="hot">Meta Ads</span><span class="hot">Google Ads</span><span class="hot">Reels</span><span>Cinematic video</span><span>Lead funnels</span><span>SEO</span><span>Google Business</span><span>WhatsApp marketing</span><span>Social media</span><span>Ad creatives</span></div>
+              <div class="si-metric"><div><strong>Leads</strong><small>to WhatsApp</small></div><div><strong>Full</strong><small>tracking</small></div><div><strong>Clear</strong><small>reports</small></div></div>
+            </div>
+          </div>
         </a>
-        <a class="si-card" href="areas-we-serve.html">
-          <span class="si-ic" aria-hidden="true">📍</span>
-          <h3>Areas we serve</h3>
-          <p>Tamil Nadu, Kerala, Karnataka, Telangana, Andhra Pradesh and Puducherry — delivered in person or remotely over WhatsApp and video calls.</p>
-          <span class="si-more">See all areas →</span>
+
+        <a class="si-card si-c3" style="--i:2" href="areas-we-serve.html">
+          <div class="si-card-in">
+            <div class="si-copy">
+              <div class="si-num"><b>03</b>Areas we serve</div>
+              <h3>One team for all of South India</h3>
+              <p>Meet us in Coimbatore or Erode, or work with us remotely over WhatsApp and video calls — wherever your business is.</p>
+              <ul class="si-list">
+                <li>Websites, custom software, ERP &amp; mobile apps</li>
+                <li>English &amp; Tamil, with Malayalam, Kannada and Telugu content</li>
+                <li>On-site visits for shoots and workshops</li>
+              </ul>
+              <span class="si-cta">See all areas →</span>
+            </div>
+            <div class="si-visual" aria-hidden="true">
+              <h4>States covered</h4>
+              <div class="si-tags"><span class="hot">Tamil Nadu</span><span class="hot">Kerala</span><span class="hot">Karnataka</span><span>Telangana</span><span>Andhra Pradesh</span><span>Puducherry</span></div>
+              <div class="si-metric"><div><strong>2</strong><small>offices</small></div><div><strong>6</strong><small>states &amp; UTs</small></div><div><strong>60+</strong><small>cities</small></div></div>
+            </div>
+          </div>
         </a>
       </div>
-      <div class="si-cities">
-        <a href="web-development-company-coimbatore.html">Coimbatore</a>
-        <a href="web-development-company-chennai.html">Chennai</a>
-        <a href="web-development-company-bengaluru.html">Bengaluru</a>
-        <a href="web-development-company-kochi.html">Kochi</a>
-        <a href="web-development-company-hyderabad.html">Hyderabad</a>
-        <a href="web-development-company-madurai.html">Madurai</a>
-        <a href="web-development-company-erode.html">Erode</a>
-        <a href="hospitality-website-booking.html#destinations">Ooty</a>
-        <a href="hospitality-website-booking.html#destinations">Kodaikanal</a>
-        <a href="hospitality-website-booking.html#destinations">Munnar</a>
-        <a href="areas-we-serve.html">+ more cities</a>
+
+      <div class="si-cities-wrap">
+        <h4>Popular locations</h4>
+        <div class="si-cities">
+          <a href="web-development-company-coimbatore.html">Coimbatore</a>
+          <a href="web-development-company-chennai.html">Chennai</a>
+          <a href="web-development-company-bengaluru.html">Bengaluru</a>
+          <a href="web-development-company-kochi.html">Kochi</a>
+          <a href="web-development-company-hyderabad.html">Hyderabad</a>
+          <a href="web-development-company-madurai.html">Madurai</a>
+          <a href="web-development-company-erode.html">Erode</a>
+          <a href="hospitality-website-booking.html#destinations">Ooty</a>
+          <a href="hospitality-website-booking.html#destinations">Kodaikanal</a>
+          <a href="hospitality-website-booking.html#destinations">Munnar</a>
+          <a class="more" href="areas-we-serve.html">All cities →</a>
+        </div>
       </div>
     </div>
   </section>
+  <script>
+  /* Stacked-card scroll: each pinned card shrinks and dims as the next one slides over it */
+  (function () {
+    var cards = Array.prototype.slice.call(document.querySelectorAll('.si-card'));
+    if (!cards.length || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var ticking = false;
+    function update() {
+      ticking = false;
+      for (var i = 0; i < cards.length; i++) {
+        var inner = cards[i].firstElementChild, s = 1, b = 1;
+        // how far the cards after this one have slid over it (0..n)
+        var r = inner.getBoundingClientRect(), covered = 0;
+        for (var j = i + 1; j < cards.length; j++) {
+          var t = cards[j].getBoundingClientRect().top;
+          covered += Math.min(1, Math.max(0, (r.bottom - t) / r.height));
+        }
+        if (covered > 0) { s = 1 - covered * 0.05; b = 1 - Math.min(covered, 1.5) * 0.35; }
+        inner.style.setProperty('--s', s.toFixed(4));
+        inner.style.setProperty('--b', b.toFixed(3));
+      }
+    }
+    function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    update();
+  })();
+  </script>
 
   <!-- CTA BAND -->
   <!-- ═══ CONTACT SECTION ═══ -->
@@ -2820,7 +3004,7 @@
           <div class="cf-row">
             <div class="cf-group">
               <label class="cf-label" for="cf-name">Full Name <span class="req">*</span></label>
-              <input class="cf-input" id="cf-name" type="text" placeholder="Your full name">
+              <input class="cf-input" id="cf-name" type="text" maxlength="50" placeholder="Your full name">
               <span class="cf-err" id="cfe-name"></span>
             </div>
             <div class="cf-group">
@@ -2833,7 +3017,7 @@
           <div class="cf-row">
             <div class="cf-group">
               <label class="cf-label" for="cf-phone">Phone Number <span class="req">*</span></label>
-              <input id="cf-phone" type="tel" placeholder="780 689 7800">
+              <input id="cf-phone" type="tel" inputmode="numeric" placeholder="98765 43210">
               <span class="cf-err" id="cfe-phone"></span>
             </div>
             <div class="cf-group">
@@ -3158,6 +3342,9 @@
   .wa-chip.card small { display: block; color: #667781; font-size: 11.5px; margin-top: 2px; font-weight: 400; }
   .wa-chip.card.wide { grid-column: 1 / -1; }
 
+  #wa-hint { flex-shrink: 0; margin: 0 12px; padding: 0 12px; max-height: 0; overflow: hidden; opacity: 0; border-radius: 10px;
+    background: rgba(255,59,48,.12); color: #ff6b61; font-size: .78rem; line-height: 1.35; transition: max-height .25s, opacity .25s, padding .25s; }
+  #wa-hint.show { max-height: 60px; opacity: 1; padding: 7px 12px; }
   .wa-bar { flex-shrink: 0; display: flex; align-items: flex-end; gap: 8px; padding: 8px 10px 10px; }
   #wa-input {
     flex: 1; resize: none; border: none; outline: none; background: #fff;
@@ -3280,6 +3467,7 @@
   <div class="wa-progress"><div class="wa-progress-bar" id="wa-progress"></div></div>
   <div id="wa-msgs" aria-live="polite"></div>
   <div id="wa-opts"></div>
+  <div id="wa-hint" role="alert"></div>
   <div class="wa-bar">
     <button type="button" class="wa-cc" id="wa-cc" hidden aria-label="Choose country code"></button>
     <textarea id="wa-input" rows="1" placeholder="Type a message" aria-label="Message"></textarea>
@@ -4095,6 +4283,7 @@
   function send() {
     var text = input.value.trim();
     if (!text || input.disabled) return;
+    var hb = document.getElementById('wa-hint'); if (hb) hb.classList.remove('show');
     input.value = '';
     autosize();
     var step = S.flow && S.i < FLOWS[S.flow].steps.length ? curStep() : null;
@@ -4110,7 +4299,42 @@
   }
 
   function autosize() { input.style.height = 'auto'; input.style.height = Math.min(input.scrollHeight, 110) + 'px'; }
-  input.addEventListener('input', function () { autosize(); updateAction(); });
+  // ── Live input guard: block characters the current question can't accept ──
+  var hintEl = $('wa-hint'), hintTimer;
+  function hint(msg) {
+    hintEl.textContent = '⚠ ' + msg; hintEl.classList.add('show');
+    clearTimeout(hintTimer); hintTimer = setTimeout(function () { hintEl.classList.remove('show'); }, 2800);
+  }
+  function guardKind() {
+    var step = S.flow && S.i < FLOWS[S.flow].steps.length ? curStep() : null;
+    if (!step || input.disabled) return null;
+    if (step.type === 'tel') return 'tel';
+    if (step.type === 'year') return 'year';
+    if (step.type === 'email') return 'email';
+    if (step.key === 'name') return 'name';
+    if (step.key === 'city') return 'city';
+    if (step.key === 'link') return 'url';
+    return null;
+  }
+  function guardInput() {
+    if (listening || !window.InputGuard) return;
+    var kind = guardKind(), v = input.value, out = v, msg = null;
+    if (!kind) return;
+    if (kind === 'tel') {
+      var plus = /^\s*\+/.test(v), d = v.replace(/\D/g, '');
+      if (/[^\d\s+]/.test(v) || /.\+/.test(v.trim())) msg = 'Phone number can contain digits only.';
+      var max = plus ? 15 : cc.max;
+      if (d.length > max) { d = d.slice(0, max); msg = plus ? 'Maximum 15 digits allowed in a phone number.' : cc.name + ' mobile numbers have at most ' + max + ' digits.'; }
+      out = (plus ? '+' : '') + d;
+    } else {
+      var r = InputGuard.clean(kind === 'city' ? 'name' : kind, v, kind === 'city' ? { max: 50 } : null);
+      out = r.value; msg = r.reason;
+      if (msg && kind === 'city') msg = 'City name can contain letters only.';
+    }
+    if (out !== v) input.value = out;
+    if (msg) hint(msg);
+  }
+  input.addEventListener('input', function () { guardInput(); autosize(); updateAction(); });
   input.addEventListener('keydown', function (e) {
     if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(); }
   });
@@ -4342,13 +4566,8 @@ window.addEventListener('load', function () {
       utilsScript: 'https://cdn.jsdelivr.net/npm/intl-tel-input@23/build/js/utils.js'
     });
     window._cfIti = iti;
-    phoneEl.addEventListener('blur', function () {
-      if (!phoneEl.value) return;
-      var ok = iti.isValidNumber();
-      if (window.cfSetField) {
-        window.cfSetField('cf-phone', ok ? 'ok' : 'err',
-          ok ? 'Valid number.' : 'Enter a valid number for the selected country.');
-      }
+    phoneEl.addEventListener('countrychange', function () {
+      if (phoneEl.value && window.cfValidateField) window.cfValidateField('cf-phone');
     });
   };
   document.head.appendChild(s);
@@ -4368,6 +4587,7 @@ window.addEventListener('load', function () {
 })();
 </script>
 
-<script src="public/js/text-motion.js"></script>
+<script src="public/js/input-guard.js?v=20261221"></script>
+<script src="public/js/text-motion.js?v=20261221"></script>
 </body>
 </html>

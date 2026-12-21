@@ -142,9 +142,9 @@ def head(title, desc, path, schema, keywords=''):
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="public/css/pages.css">
-  <link rel="stylesheet" href="apple-theme.css">
-  <link rel="stylesheet" href="public/css/text-motion.css">
+  <link rel="stylesheet" href="public/css/pages.css?v=20261221">
+  <link rel="stylesheet" href="apple-theme.css?v=20261221">
+  <link rel="stylesheet" href="public/css/text-motion.css?v=20261221">
   <script type="application/ld+json">
 {json.dumps(schema, ensure_ascii=False, indent=2)}
   </script>
@@ -156,7 +156,7 @@ def tail():
     return f'''
   <a class="wa-float" href="https://wa.me/{WA}?text=Hi%20DataZync%2C%20I%20have%20an%20enquiry" target="_blank" rel="noopener" aria-label="Chat with DataZync on WhatsApp">{WA_SVG}</a>
 {FOOTER}
-<script src="public/js/text-motion.js"></script>
+<script src="public/js/text-motion.js?v=20261221"></script>
 </body>
 </html>
 '''

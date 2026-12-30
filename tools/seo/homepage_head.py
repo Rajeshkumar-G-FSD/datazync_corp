@@ -4,22 +4,26 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 P = os.path.join(ROOT, 'index.html')
 s = open(P, encoding='utf-8').read()
 
-TITLE = 'DataZync | Software, Website & App Development Company in Coimbatore, South India'
-DESC = ('DataZync is a software, website and app development company and digital marketing agency in Coimbatore & Erode, serving '
-        'Chennai, Bengaluru, Kochi, Hyderabad and all of South India. Hotel & resort booking websites for Ooty, Kodaikanal and Munnar, '
-        'Meta & Google Ads, lead generation, cinematic videos and reels.')
-KW = ('DataZync, Data Zync, datazync.com, software company Coimbatore, web development company Coimbatore, website design Coimbatore, '
+TITLE = 'DataZync | Website, Mobile App, Hotel Software & Digital Marketing Company in Coimbatore'
+DESC = ('DataZync builds websites, mobile apps, hotel management software and room booking apps, and runs digital marketing (Meta & Google Ads, '
+        'SEO, reels, cinematic video) for Coimbatore, Erode, Salem, the Nilgiris, Ooty, Yercaud, Kodaikanal, Valparai and all of South India.')
+KW = ('DataZync, Data Zync, datazync.com, website development Coimbatore, mobile app development Coimbatore, hotel management software, '
+      'room booking app, room booking software, digital marketing Coimbatore, digital marketing Erode, digital marketing Salem, '
+      'website design Erode, website design Salem, hotel booking website Ooty, Nilgiris, Yercaud resort website, Kodaikanal, Valparai, '
+      'software company Coimbatore, web development company Coimbatore, website design Coimbatore, '
       'app development company Coimbatore, digital marketing agency Coimbatore, software company Chennai, web development Bengaluru, '
       'website design Kochi, software company South India, resort booking website Ooty, hotel website Kodaikanal, homestay website Munnar, '
       'Meta ads agency, Google ads agency, lead generation, cinematic video production, Instagram reels, SEO company Coimbatore, Erode')
 S = 'https://datazync.com/'
-CITIES = ['Coimbatore', 'Erode', 'Chennai', 'Bengaluru', 'Kochi', 'Hyderabad', 'Madurai', 'Tiruppur', 'Salem', 'Trichy', 'Tirunelveli',
+CITIES = ['Coimbatore', 'Erode', 'Salem', 'Nilgiris', 'Ooty', 'Coonoor', 'Kotagiri', 'Yercaud', 'Valparai', 'Pollachi', 'Namakkal', 'Chennai', 'Bengaluru', 'Kochi', 'Hyderabad', 'Madurai', 'Tiruppur', 'Salem', 'Trichy', 'Tirunelveli',
           'Mysuru', 'Mangaluru', 'Thiruvananthapuram', 'Kozhikode', 'Thrissur', 'Visakhapatnam', 'Vijayawada', 'Pondicherry',
-          'Ooty', 'Kodaikanal', 'Munnar', 'Coorg', 'Wayanad']
+          'Kodaikanal', 'Munnar', 'Coorg', 'Wayanad']
 SERVICES = [
     ('Website Design & Development', S + 'web-development-company-coimbatore.html'),
     ('Custom Software & ERP Development', S + '#services'),
-    ('Mobile App Development', S + '#services'),
+    ('Mobile App Development', S + 'mobile-app-development.html'),
+    ('Hotel Management Software', S + 'hotel-management-software.html'),
+    ('Room Booking App', S + 'hotel-management-software.html#booking-app'),
     ('AI & Business Automation', S + '#services'),
     ('E-commerce Website Development', S + '#services'),
     ('Hotel, Resort & Homestay Booking Websites', S + 'hospitality-website-booking.html'),
@@ -65,9 +69,9 @@ org = {
 }
 faq = [
     ('What is DataZync?', 'DataZync (datazync.com) is a software, website and app development company and digital marketing agency headquartered in Coimbatore, Tamil Nadu, with an office in Erode, serving businesses across South India.'),
-    ('What services does DataZync offer?', 'Website design and development, custom software and ERP, mobile apps, AI automation, e-commerce, hotel and resort booking websites, Meta and Google Ads, lead generation, SEO, cinematic video production, reels and social media management.'),
+    ('What services does DataZync offer?', 'Website design and development, mobile app development, hotel management software, room booking apps, custom software and ERP, AI automation, e-commerce, hotel and resort booking websites, Meta and Google Ads, lead generation, SEO, cinematic video production, reels and social media management.'),
     ('Where is DataZync located?', 'DataZync has an office in Coimbatore (Karamadai Main Road, SS Kulam, Tamil Nadu 641107) and an office in Erode (Rangampalayam, Tamil Nadu 638009).'),
-    ('Which cities does DataZync serve?', 'Coimbatore, Erode, Chennai, Bengaluru, Kochi, Hyderabad, Madurai, Tiruppur, Salem, Trichy, Mysuru, Mangaluru, Thiruvananthapuram, Visakhapatnam, Pondicherry and the rest of South India, plus hill stations like Ooty, Kodaikanal, Munnar, Coorg and Wayanad.'),
+    ('Which cities does DataZync serve?', 'Coimbatore, Erode, Salem, the Nilgiris (Ooty, Coonoor, Kotagiri), Yercaud, Kodaikanal, Valparai, Chennai, Bengaluru, Kochi, Hyderabad, Madurai, Tiruppur, Trichy, Mysuru, Mangaluru, Thiruvananthapuram, Visakhapatnam, Pondicherry and the rest of South India, plus Munnar, Coorg and Wayanad.'),
     ('Does DataZync build booking websites for resorts in Ooty, Kodaikanal and Munnar?', 'Yes. DataZync builds direct-booking websites with availability calendars, UPI and card payments, WhatsApp booking alerts and OTA sync for hotels, resorts, cottages and homestays.'),
     ('How long does it take to build a website with DataZync?', 'A standard business website typically takes 2–4 weeks. Web applications, booking engines or e-commerce stores usually take 4–10 weeks. We share a clear timeline before starting.'),
     ('How do I get started with DataZync?', 'Fill out the free consultation form on datazync.com or WhatsApp +91 780 689 7800. We usually reply the same working day.'),

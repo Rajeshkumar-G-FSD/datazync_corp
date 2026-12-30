@@ -22,9 +22,19 @@ def wa_link(text): return f'https://wa.me/{WA}?text=' + __import__('urllib.parse
 # ───────────────────────── shared bits ─────────────────────────
 CITY_PAGES = [  # (slug-city, label)
     ('coimbatore', 'Coimbatore'), ('chennai', 'Chennai'), ('bengaluru', 'Bengaluru'),
-    ('kochi', 'Kochi'), ('hyderabad', 'Hyderabad'), ('madurai', 'Madurai'), ('erode', 'Erode'),
+    ('kochi', 'Kochi'), ('hyderabad', 'Hyderabad'), ('madurai', 'Madurai'), ('erode', 'Erode'), ('salem', 'Salem'),
 ]
 def city_url(c): return f'web-development-company-{c}.html'
+
+HILL_PAGES = [  # hill-station hospitality + marketing pages
+    ('ooty-nilgiris', 'Ooty & Nilgiris'), ('kodaikanal', 'Kodaikanal'), ('yercaud', 'Yercaud'), ('valparai', 'Valparai'),
+]
+def hill_url(h): return f'hotel-booking-website-{h}.html'
+HILL_LINK = {'Ooty': hill_url('ooty-nilgiris'), 'Coonoor': hill_url('ooty-nilgiris'), 'Kotagiri': hill_url('ooty-nilgiris'),
+             'Nilgiris': hill_url('ooty-nilgiris'), 'Kodaikanal': hill_url('kodaikanal'), 'Yercaud': hill_url('yercaud'),
+             'Valparai': hill_url('valparai')}
+SERVICE_PAGES = [('mobile-app-development.html', 'Mobile App Development'),
+                 ('hotel-management-software.html', 'Hotel Management Software & Room Booking App')]
 
 HOSPITALITY_CLIENTS = [
     ('Aruvi Cottages', 'public/images/clients/aruvi-cottages.webp', 'Cottage stay'),
@@ -51,6 +61,8 @@ def nav(active=''):
     <ul class="nav-links">
       {a("about.html","About","about")}
       {a("index.html#services","Services","services")}
+      {a("mobile-app-development.html","Apps","apps")}
+      {a("hotel-management-software.html","Hotel Software","hotelsw")}
       {a("hospitality-website-booking.html","Hospitality","hospitality")}
       {a("digital-marketing-agency.html","Digital Marketing","marketing")}
       {a("areas-we-serve.html","Areas","areas")}
@@ -80,12 +92,13 @@ FOOTER = f'''  <footer>
       </div>
       <div class="footer-col">
         <h4>Services</h4>
-        <a href="index.html#services">Software &amp; App Development</a>
         <a href="web-development-company-coimbatore.html">Website Development</a>
+        <a href="mobile-app-development.html">Mobile App Development</a>
+        <a href="hotel-management-software.html">Hotel Management Software</a>
+        <a href="hotel-management-software.html#booking-app">Room Booking App</a>
         <a href="hospitality-website-booking.html">Hotel &amp; Resort Booking Websites</a>
         <a href="digital-marketing-agency.html">Digital Marketing</a>
         <a href="digital-marketing-agency.html#ads">Meta &amp; Google Ads</a>
-        <a href="digital-marketing-agency.html#video">Cinematic Video &amp; Reels</a>
       </div>
       <div class="footer-col">
         <h4>Contact</h4>
@@ -98,8 +111,7 @@ FOOTER = f'''  <footer>
     <div class="footer-areas">
       <span>Areas we serve:</span>
       {" ".join(f'<a href="{city_url(c)}">{l}</a>' for c, l in CITY_PAGES)}
-      <a href="hospitality-website-booking.html#destinations">Ooty</a>
-      <a href="hospitality-website-booking.html#destinations">Kodaikanal</a>
+      {" ".join(f'<a href="{hill_url(h)}">{l}</a>' for h, l in HILL_PAGES)}
       <a href="hospitality-website-booking.html#destinations">Munnar</a>
       <a href="areas-we-serve.html">All South India →</a>
     </div>
@@ -311,8 +323,9 @@ def build_hospitality():
 
     by_state = {}
     for d, s in DESTINATIONS: by_state.setdefault(s, []).append(d)
+    dlink = lambda d: f'<a href="{HILL_LINK[d]}" style="color:#5fd4ff">{esc(d)}</a>' if d in HILL_LINK else esc(d)
     dest_html = ''.join(
-        f'<div class="card"><h3>{esc(s)}</h3><p>{esc(", ".join(ds))}</p></div>' for s, ds in by_state.items())
+        f'<div class="card"><h3>{esc(s)}</h3><p>{", ".join(dlink(d) for d in ds)}</p></div>' for s, ds in by_state.items())
 
     body = head(title, desc, path, schema,
                 'hotel website design Ooty, resort booking website Kodaikanal, homestay website Munnar, cottage website Coorg, '
@@ -394,11 +407,13 @@ def build_marketing():
         webpage_schema(path, title, desc),
         breadcrumb_schema([('Home', ''), ('Digital Marketing', path)]),
         service_schema('Digital Marketing Services', desc, path,
-                       ['Coimbatore', 'Chennai', 'Bengaluru', 'Kochi', 'Hyderabad', 'Madurai', 'Erode', 'Tiruppur', 'Salem', 'South India'],
+                       ['Coimbatore', 'Erode', 'Salem', 'Ooty', 'Nilgiris', 'Kodaikanal', 'Yercaud', 'Valparai', 'Chennai', 'Bengaluru',
+                        'Kochi', 'Hyderabad', 'Madurai', 'Tiruppur', 'Namakkal', 'Pollachi', 'South India'],
                        'Digital marketing', [s for s, _ in services] + ['Landing page design', 'Conversion tracking & analytics']),
         faq_schema(faqs)]}
     body = head(title, desc, path, schema,
-                'digital marketing agency Coimbatore, Meta ads agency, Facebook ads Coimbatore, Google ads agency Chennai, lead generation company South India, '
+                'digital marketing agency Coimbatore, digital marketing Erode, digital marketing Salem, digital marketing Ooty, resort marketing Kodaikanal, '
+                'hotel marketing Yercaud, Valparai homestay marketing, Meta ads agency, Facebook ads Coimbatore, Google ads agency Chennai, lead generation company South India, '
                 'Instagram reels production, cinematic video production Coimbatore, social media marketing Bengaluru, SEO company Coimbatore')
     body += nav('marketing')
     body += crumbs_html([('Home', 'index.html'), ('Digital Marketing', None)])
@@ -441,8 +456,13 @@ def build_marketing():
         ('Create & launch', 'Videos, reels, creatives and landing pages produced and campaigns launched.'),
         ('Optimise & report', 'Weekly optimisation and clear reports on cost per lead and results.'),
     ]))
-    body += section('Locations', 'Digital marketing across South India', chips(
-        [(f'Digital marketing {l}', city_url(c)) for c, l in CITY_PAGES] + [('All areas we serve', 'areas-we-serve.html')]))
+    body += section('Locations', 'Digital marketing in every area we serve', chips(
+        [(f'Digital marketing {l}', city_url(c) + '#digital-marketing') for c, l in CITY_PAGES] +
+        [(f'Resort marketing {l}', hill_url(h) + '#digital-marketing') for h, l in HILL_PAGES]),
+        'Meta Ads, Google Ads, SEO, reels and lead generation — targeted to your city, district and customers.', sid='areas')
+    for i, (region, cs) in enumerate(REGIONS):
+        body += section(f'Digital marketing · {region}', f'Digital marketing agency for {region}',
+                        chips([(c, CITY_LINK.get(c)) for c in cs]), alt=(i % 2 == 0))
     body += faq_html(faqs)
     body += cta('Let’s generate leads for your business', 'Share your business and goals on WhatsApp — we will suggest a campaign plan and budget.',
                 'Hi DataZync, I need Meta/Google Ads and lead generation.')
@@ -600,6 +620,28 @@ CITIES = {
                'Yes. We build catalogue apps with buyer logins, price lists, order tracking and WhatsApp notifications.'),
               ('Do you provide GST billing and inventory software?',
                'Yes, custom-built around your workflow, with reports, multi-branch support and backups.')]),
+    'salem': dict(
+        name='Salem', state='Tamil Nadu', office=False,
+        title='Website, Mobile App & Software Company for Salem Businesses | DataZync',
+        desc='DataZync builds websites, mobile apps, billing and ERP software and runs Meta & Google Ads, reels and SEO for Salem, Attur, Omalur, '
+             'Mettur, Namakkal, Rasipuram and Yercaud businesses — from our nearby Erode office.',
+        lead='Salem businesses work with DataZync for <strong>websites, mobile apps, billing and ERP software</strong> and '
+             '<strong>digital marketing that brings calls and WhatsApp enquiries</strong> — served from our Erode office, about 1.5 hours away.',
+        intro='Salem is a busy trading and manufacturing hub — sago and starch units, handloom and textile weavers, steel and engineering firms, '
+              'silver jewellery makers, mango traders, hospitals and a large education sector. We help these businesses sell online, automate '
+              'billing and inventory, and reach new customers with targeted ads.',
+        industries=['Sago & starch manufacturers', 'Handloom & textile weavers', 'Steel & engineering units', 'Silver jewellery makers',
+                    'Mango & agri traders', 'Hospitals & clinics', 'Engineering & arts colleges', 'Transport & logistics'],
+        nearby=['Fairlands', 'Hasthampatti', 'Suramangalam', 'Ammapet', 'Five Roads', 'Attur', 'Omalur', 'Mettur', 'Edappadi',
+                'Rasipuram', 'Namakkal', 'Tiruchengode', 'Dharmapuri', 'Yercaud'],
+        extra=('Yercaud hotels & homestays', 'Salem is the gateway to Yercaud — we build <a href="hotel-booking-website-yercaud.html">booking websites, '
+               'room booking apps and marketing</a> for resorts, cottages and homestays on the Shevaroy hills.'),
+        faqs=[('Do you have an office near Salem?',
+               'Our nearest office is in Erode (Rangampalayam), and our head office is in Coimbatore. We serve Salem clients in person and over WhatsApp and video calls.'),
+              ('Can you build a B2B ordering app for Salem sago or textile traders?',
+               'Yes. We build catalogue and ordering apps with dealer logins, price lists, order tracking and WhatsApp notifications.'),
+              ('Do you run Tamil ads for Salem businesses?',
+               'Yes. We create Tamil and English ad copy and reels, and target Salem, Namakkal, Dharmapuri and nearby districts.')]),
 }
 
 OFFICES = {
@@ -620,7 +662,7 @@ def build_city(slug):
          'Send your requirement on WhatsApp to +91 780 689 7800 or fill the free consultation form. We usually reply the same working day with questions and next steps.'),
     ]
     offers = ['Website design & development', 'E-commerce websites', 'Hotel & resort booking websites', 'Custom software & ERP',
-              'Mobile app development', 'AI & automation', 'Meta Ads', 'Google Ads', 'Lead generation', 'SEO', 'Cinematic video & reels',
+              'Mobile app development', 'Hotel management software', 'Room booking app', 'AI & automation', 'Meta Ads', 'Google Ads', 'Lead generation', 'SEO', 'Cinematic video & reels',
               'Social media management']
     graph = [webpage_schema(path, c['title'], c['desc']),
              breadcrumb_schema([('Home', ''), ('Areas We Serve', 'areas-we-serve.html'), (n, path)]),
@@ -637,8 +679,8 @@ def build_city(slug):
                                                      'opens': '09:30', 'closes': '18:30'}],
                       'areaServed': [n] + c['nearby'][:8]})
     schema = {'@context': 'https://schema.org', '@graph': graph}
-    kw = (f'software company in {n}, web development company {n}, website design {n}, app development {n}, digital marketing agency {n}, '
-          f'Meta ads {n}, Google ads {n}, SEO company {n}, DataZync {n}')
+    kw = (f'software company in {n}, web development company {n}, website design {n}, mobile app development {n}, digital marketing agency {n}, '
+          f'digital marketing {n}, Meta ads {n}, Google ads {n}, SEO company {n}, hotel management software {n}, room booking app {n}, DataZync {n}')
     body = head(c['title'], c['desc'], path, schema, kw)
     body += nav('areas')
     body += crumbs_html([('Home', 'index.html'), ('Areas We Serve', 'areas-we-serve.html'), (n, None)])
@@ -657,8 +699,23 @@ def build_city(slug):
         ('📣', 'Meta & Google Ads', 'Lead and sales campaigns with full tracking and clear cost-per-lead reports.'),
         ('🎬', 'Cinematic video & reels', 'Brand films, product videos and reels for Instagram, Facebook and YouTube.'),
     ]), alt=True)
+    body += section('Digital marketing', f'Digital marketing in {n}', cards([
+        ('📣', f'Meta Ads in {n}', f'Facebook and Instagram lead campaigns targeted to {n} and nearby areas, with click-to-WhatsApp and instant forms.'),
+        ('🔎', f'Google Ads in {n}', f'Search and Maps ads that show when people in {n} search for what you sell, with call and WhatsApp tracking.'),
+        ('📍', f'Local SEO for {n}', f'Google Business Profile, reviews and local pages so you rank in “near me” and {n} searches.'),
+        ('🎬', 'Cinematic video & reels', 'Brand films, product shoots and Instagram reels in English and regional languages.'),
+        ('🤝', 'Social media management', 'Monthly content calendar, posting and community replies on Instagram, Facebook and YouTube.'),
+        ('🎯', 'Lead generation', 'Landing pages and WhatsApp funnels with weekly cost-per-lead reports.'),
+    ]) + f'<p style="margin-top:22px"><a class="btn btn-ghost" href="digital-marketing-agency.html">See all digital marketing services →</a></p>', sid='digital-marketing')
+    body += section('Apps & software', f'Mobile apps &amp; booking software for {n}', cards([
+        ('📱', 'Mobile app development', f'Android and iOS apps for {n} businesses — customer apps, ordering apps, staff and delivery apps.',
+         None),
+        ('🏨', 'Hotel management software', 'Front desk, room calendar, GST billing, housekeeping and restaurant POS in one system.', None),
+        ('🛎️', 'Room booking app', 'Guests book and pay from their phone; owners manage bookings and occupancy from an app.', None),
+    ]) + '<p style="margin-top:22px"><a class="btn btn-ghost" href="mobile-app-development.html">Mobile apps →</a> '
+         '<a class="btn btn-ghost" href="hotel-management-software.html">Hotel software &amp; booking app →</a></p>', alt=True)
     body += section('Industries', f'Industries we serve in {n}', chips([(i, None) for i in c['industries']]))
-    body += section('Coverage', f'Areas we cover in and around {n}', chips([(a, None) for a in c['nearby']]), alt=True)
+    body += section('Coverage', f'Areas we cover in and around {n}', chips([(a, HILL_LINK.get(a)) for a in c['nearby']]), alt=True)
     t, txt = c['extra']
     body += section('Also', t, f'<div class="prose"><p>{txt}</p></div>')
     if c['office']:
@@ -666,7 +723,7 @@ def build_city(slug):
         body += section('Visit us', f'Our {n} office',
                         f'<div class="card" style="max-width:640px"><h3>DataZync — {n}</h3><p>{esc(a["streetAddress"])}, {esc(a["addressLocality"])}, Tamil Nadu {a["postalCode"]}</p>'
                         f'<p style="margin-top:10px">Mon–Sat · WhatsApp / call <a href="tel:+{WA}">{PHONE_DISPLAY}</a> before visiting.</p></div>', alt=True)
-    others = [(f'{l}', city_url(s)) for s, l in CITY_PAGES if s != slug]
+    others = [(f'{l}', city_url(s)) for s, l in CITY_PAGES if s != slug] + [(l, hill_url(h)) for h, l in HILL_PAGES]
     body += section('Nearby', 'We also work with businesses in', chips(others + [('All South India', 'areas-we-serve.html')]))
     body += faq_html(faqs, f'Questions from {n} businesses')
     body += cta(f'Start your project in {n}', 'Tell us what you need — website, software, app or marketing — and get a free consultation on WhatsApp.',
@@ -677,15 +734,16 @@ def build_city(slug):
 # ───────────────────────── Areas hub ─────────────────────────
 REGIONS = [
     ('Tamil Nadu', ['Coimbatore', 'Chennai', 'Madurai', 'Erode', 'Tiruppur', 'Salem', 'Trichy (Tiruchirappalli)', 'Tirunelveli', 'Thoothukudi',
-                    'Vellore', 'Hosur', 'Karur', 'Namakkal', 'Dindigul', 'Thanjavur', 'Kanchipuram', 'Nagercoil', 'Pollachi', 'Ooty', 'Kodaikanal']),
+                    'Vellore', 'Hosur', 'Karur', 'Namakkal', 'Dindigul', 'Thanjavur', 'Kanchipuram', 'Nagercoil', 'Pollachi',
+                    'Ooty', 'Coonoor', 'Kotagiri', 'Kodaikanal', 'Yercaud', 'Valparai']),
     ('Kerala', ['Kochi', 'Thiruvananthapuram', 'Kozhikode', 'Thrissur', 'Palakkad', 'Kottayam', 'Kollam', 'Kannur', 'Malappuram', 'Alappuzha', 'Munnar', 'Wayanad']),
     ('Karnataka', ['Bengaluru', 'Mysuru', 'Mangaluru', 'Hubballi–Dharwad', 'Belagavi', 'Udupi', 'Shivamogga', 'Coorg (Madikeri)', 'Chikmagalur']),
     ('Telangana & Andhra Pradesh', ['Hyderabad', 'Warangal', 'Visakhapatnam', 'Vijayawada', 'Guntur', 'Tirupati', 'Nellore', 'Kurnool', 'Rajahmundry']),
     ('Puducherry', ['Pondicherry', 'Karaikal']),
 ]
 CITY_LINK = {l: city_url(s) for s, l in CITY_PAGES}
-CITY_LINK.update({'Ooty': 'hospitality-website-booking.html#destinations', 'Kodaikanal': 'hospitality-website-booking.html#destinations',
-                  'Munnar': 'hospitality-website-booking.html#destinations', 'Wayanad': 'hospitality-website-booking.html#destinations',
+CITY_LINK.update(HILL_LINK)
+CITY_LINK.update({'Munnar': 'hospitality-website-booking.html#destinations', 'Wayanad': 'hospitality-website-booking.html#destinations',
                   'Coorg (Madikeri)': 'hospitality-website-booking.html#destinations', 'Chikmagalur': 'hospitality-website-booking.html#destinations'})
 
 def build_areas():
@@ -723,8 +781,10 @@ def build_areas():
                  'Hi DataZync, I would like to discuss a project.')
     body += section('City pages', 'Main cities', '<div class="grid c4">' + ''.join(
         f'<a class="card" href="{city_url(s)}"><h3>{l}</h3><p>Websites, software, apps &amp; marketing for {l} businesses.</p><span class="more">View {l} →</span></a>'
-        for s, l in CITY_PAGES) + '<a class="card" href="hospitality-website-booking.html#destinations"><h3>Hill stations &amp; beaches</h3>'
-        '<p>Ooty, Kodaikanal, Munnar, Coorg, Wayanad, Pondicherry and more.</p><span class="more">Hospitality websites →</span></a></div>')
+        for s, l in CITY_PAGES) + '</div>')
+    body += section('Hill stations', 'Hotel booking websites, room booking apps &amp; marketing for hill stations', '<div class="grid c4">' + ''.join(
+        f'<a class="card" href="{hill_url(h)}"><h3>{l}</h3><p>Booking websites, room booking apps, hotel software &amp; tourism marketing.</p><span class="more">View {l} →</span></a>'
+        for h, l in HILL_PAGES) + '</div>', alt=True)
     for i, (region, cs) in enumerate(REGIONS):
         body += section(region, f'{region}', chips([(c, CITY_LINK.get(c)) for c in cs]), alt=(i % 2 == 0))
     body += section('Services', 'What we deliver everywhere', cards([
@@ -741,11 +801,322 @@ def build_areas():
     body += tail()
     write(path, body)
 
+# ───────────────────────── Hill-station pages ─────────────────────────
+HILLS = {
+    'ooty-nilgiris': dict(
+        name='Ooty & Nilgiris', short='Ooty', district='The Nilgiris',
+        title='Hotel Booking Website, Room Booking App & Digital Marketing in Ooty, Nilgiris | DataZync',
+        desc='DataZync builds hotel and resort booking websites, room booking apps and hotel management software, and runs Meta & Google Ads '
+             'for hotels, cottages and homestays in Ooty, Coonoor, Kotagiri, Gudalur and Masinagudi — from Coimbatore, just below the Nilgiris.',
+        lead='From heritage bungalows in Ooty and tea-estate stays in Coonoor to forest resorts in Masinagudi, DataZync helps Nilgiris properties take '
+             '<strong>direct bookings</strong> with a fast website, a <strong>room booking app</strong>, <strong>hotel management software</strong> and '
+             '<strong>digital marketing</strong> that reaches travellers before they open an OTA.',
+        intro='The Nilgiris draws families and couples all year — summer crowds from Chennai and Bengaluru, monsoon weekenders from Kerala and '
+              'Coimbatore, and the flower show season in May. Our Coimbatore office is about two to three hours down the ghat road, so we can visit '
+              'your property for photos and video and stay on call for everything else.',
+        areas=['Ooty town', 'Charring Cross', 'Fern Hill', 'Lovedale', 'Coonoor', 'Wellington', 'Kotagiri', 'Ketti', 'Emerald', 'Avalanche',
+               'Gudalur', 'Masinagudi', 'Mudumalai', 'Kundah'],
+        stays=['Heritage bungalows', 'Tea-estate stays', 'Cottages', 'Homestays', 'Resorts', 'Forest & jungle resorts', 'Budget hotels', 'Villas'],
+        sources=['Coimbatore', 'Chennai', 'Bengaluru', 'Kochi', 'Mysuru', 'Tiruppur', 'Madurai'],
+        local=('Beyond hotels', 'We also build websites and online stores for Nilgiris businesses — <strong>tea and homemade chocolate</strong> brands, '
+               'eucalyptus and essential-oil sellers, schools, travel operators and taxi services — and run ads that sell to customers across India.'),
+        faqs=[('Can you build a booking website for my Ooty cottage with only 3–4 rooms?',
+               'Yes. Small cottages and homestays get a simple, affordable site with room photos, a calendar, UPI payments and WhatsApp booking alerts. '
+               'You can add a full booking engine later as you grow.'),
+              ('Can you target tourists from Bengaluru and Chennai with ads?',
+               'Yes. We run Meta and Google Ads by city, season and audience — for example families from Bengaluru for May holidays or couples from Chennai for long weekends.'),
+              ('Do you visit Ooty, Coonoor or Kotagiri for photo and video shoots?',
+               'Yes. Our team travels up from Coimbatore for property shoots, cinematic videos and reels.')]),
+    'kodaikanal': dict(
+        name='Kodaikanal', short='Kodaikanal', district='Dindigul district',
+        title='Hotel & Cottage Booking Website, Room Booking App & Digital Marketing in Kodaikanal | DataZync',
+        desc='DataZync builds booking websites, room booking apps and hotel management software, and runs Meta & Google Ads, reels and SEO for '
+             'hotels, cottages, villas and homestays in Kodaikanal, Vattakanal, Poombarai, Mannavanur and the Palani hills.',
+        lead='Kodaikanal properties use DataZync for <strong>booking websites</strong>, a <strong>room booking app</strong>, '
+             '<strong>hotel management software</strong> and <strong>digital marketing</strong> that brings direct bookings from Madurai, Chennai, '
+             'Coimbatore, Bengaluru and Kerala.',
+        intro='“Princess of hill stations” travellers plan around the lake, Coaker’s Walk, Pillar Rocks and misty valley views — and they compare '
+              'stays on their phones. A fast website with real photos, clear prices and instant WhatsApp replies turns those visitors into bookings, '
+              'while reels and ads keep your property in front of them all season.',
+        areas=['Kodai lake area', 'Coaker’s Walk', 'Anantha Giri', 'Vattakanal', 'Pambarpuram', 'Observatory', 'Poombarai', 'Mannavanur',
+               'Kookal', 'Perumal Malai', 'Vilpatti', 'Pallangi', 'Shenbaganur', 'Kodai Road'],
+        stays=['Cottages', 'Villas', 'Homestays', 'Resorts', 'Budget hotels', 'Camping & farm stays', 'Backpacker hostels', 'Service apartments'],
+        sources=['Madurai', 'Chennai', 'Coimbatore', 'Bengaluru', 'Trichy', 'Kochi', 'Dindigul'],
+        local=('Beyond hotels', 'We also help Kodaikanal businesses selling <strong>homemade chocolates, eucalyptus oil, spices and plums</strong> '
+               'go online with e-commerce websites, Instagram shops and ads, plus websites for schools, cafés and travel operators.'),
+        faqs=[('Do you build websites for Kodaikanal villas and homestays?',
+               'Yes — from single villas to multi-cottage properties, with galleries, room-wise pricing, UPI payments and WhatsApp booking alerts.'),
+              ('Can you help us rank on Google for “cottages in Kodaikanal”?',
+               'We set up and optimise your Google Business Profile, add hotel schema to your site, create location content and build reviews. Rankings depend on '
+               'competition and reviews, so we focus on steady improvement you can measure.'),
+              ('Can guests from Madurai and Chennai be targeted in ads?',
+               'Yes. We run city-targeted Meta and Google Ads with seasonal offers for weekends, school holidays and festival breaks.')]),
+    'yercaud': dict(
+        name='Yercaud', short='Yercaud', district='Salem district',
+        title='Resort & Homestay Booking Website, Room Booking App & Digital Marketing in Yercaud | DataZync',
+        desc='DataZync builds booking websites, room booking apps and hotel management software, and runs Meta & Google Ads for resorts, '
+             'coffee-estate stays, cottages and homestays in Yercaud and the Shevaroy hills, near Salem.',
+        lead='Yercaud resorts, coffee-estate stays and homestays use DataZync for <strong>booking websites</strong>, a <strong>room booking app</strong>, '
+             '<strong>hotel management software</strong> and <strong>digital marketing</strong> aimed at weekend travellers from Salem, Bengaluru, Chennai and Coimbatore.',
+        intro='Yercaud is a short drive up the ghat from Salem and an easy weekend trip from Bengaluru and Chennai, so most bookings are last-minute '
+              'and mobile. We build fast pages with live availability and instant WhatsApp confirmation, and run weekend campaigns timed for Friday '
+              'evenings. Our Erode office is about two hours away.',
+        areas=['Yercaud lake', 'Lady’s Seat', 'Pagoda Point', 'Killiyur', 'Nagalur', 'Vellakadai', 'Montfort area', 'Shevaroy temple road',
+               'Semmanatham', 'Maramangalam', 'Salem foothills', 'Kuppanur road'],
+        stays=['Coffee-estate stays', 'Resorts', 'Cottages', 'Homestays', 'Budget hotels', 'Villas', 'Corporate retreat venues', 'Camping'],
+        sources=['Salem', 'Bengaluru', 'Chennai', 'Coimbatore', 'Erode', 'Hosur', 'Namakkal'],
+        local=('Beyond hotels', 'We also build websites and ads for Yercaud <strong>coffee, pepper and spice</strong> sellers, and for event venues '
+               'that host weddings, corporate offsites and school trips.'),
+        faqs=[('Do you work with resorts in Yercaud?',
+               'Yes. We build booking websites, room booking apps and hotel software for Yercaud resorts, estates and homestays, and run weekend ad campaigns.'),
+              ('Can you market our property for corporate offsites?',
+               'Yes. We create corporate packages, landing pages and LinkedIn/Google campaigns aimed at Bengaluru, Chennai and Salem companies.'),
+              ('How far is your office from Yercaud?',
+               'Our Erode office is roughly two hours away and our Coimbatore head office about four hours. Most work happens on WhatsApp and video calls, with visits for shoots.')]),
+    'valparai': dict(
+        name='Valparai', short='Valparai', district='Coimbatore district',
+        title='Homestay & Resort Booking Website, Room Booking App & Digital Marketing in Valparai | DataZync',
+        desc='DataZync builds booking websites, room booking apps and hotel management software, and runs Meta & Google Ads for homestays, '
+             'tea-estate bungalows and resorts in Valparai, Sholayar, Aliyar and Pollachi — from our Coimbatore office.',
+        lead='Valparai’s tea-estate bungalows, wildlife homestays and resorts use DataZync for <strong>booking websites</strong>, a '
+             '<strong>room booking app</strong>, <strong>hotel management software</strong> and <strong>digital marketing</strong> that reaches '
+             'nature lovers from Coimbatore, Kerala, Bengaluru and Chennai.',
+        intro='With 40 hairpin bends, tea gardens, Sholayar dam and the Athirappilly route, Valparai attracts travellers who plan carefully and want '
+              'clear directions, honest photos and quick answers. We give your property a lightweight website that loads on weak mobile signal, '
+              'WhatsApp-first booking, and reels that show the drive, the estates and the wildlife.',
+        areas=['Valparai town', 'Sholayar', 'Aliyar', 'Monkey Falls', 'Attakatti', 'Akkamalai', 'Nallamudi', 'Chinnakallar', 'Upper Sholayar',
+               'Malakkiparai', 'Pollachi', 'Topslip', 'Anamalai', 'Athirappilly route'],
+        stays=['Tea-estate bungalows', 'Homestays', 'Resorts', 'Cottages', 'Eco & wildlife stays', 'Budget lodges', 'Group stays'],
+        sources=['Coimbatore', 'Pollachi', 'Tiruppur', 'Kochi', 'Thrissur', 'Bengaluru', 'Chennai'],
+        local=('Beyond hotels', 'We also help Pollachi and Valparai businesses — <strong>coconut and tea traders, taxi and jeep safari operators</strong>, '
+               'shops and schools — with websites, apps and local ads.'),
+        faqs=[('Will the website work on slow mobile networks in Valparai?',
+               'Yes. We keep pages very light, compress images and make WhatsApp the main booking channel, so guests can enquire even on weak signal.'),
+              ('Can you help with guests coming from Kerala via Athirappilly?',
+               'Yes. We run Malayalam and English campaigns targeting Thrissur, Kochi and Palakkad, alongside Tamil Nadu cities.'),
+              ('Are you close to Valparai?',
+               'Our Coimbatore office is about three hours from Valparai via Pollachi, so we can visit for shoots and setup.')]),
+}
+
+def build_hill(slug):
+    h = HILLS[slug]; n = h['name']; path = hill_url(slug)
+    faqs = h['faqs'] + [
+        (f'What does a hotel management software do for a {h["short"]} property?',
+         'It manages your room calendar, bookings from all channels, check-in and check-out, GST invoices, housekeeping status, restaurant bills '
+         'and daily reports — on desktop and mobile, so you can run the property even when you are away.'),
+        (f'How do I start with DataZync in {h["short"]}?',
+         'WhatsApp +91 780 689 7800 with your property name, number of rooms and what you need. We share ideas and a quote, usually the same working day.'),
+    ]
+    offers = ['Hotel & resort booking website', 'Room booking app', 'Hotel management software (PMS)', 'Channel manager & OTA sync',
+              'Google Business Profile & hotel SEO', 'Meta Ads', 'Google Ads', 'Cinematic property video & reels', 'Social media management',
+              'Website & e-commerce for local businesses']
+    schema = {'@context': 'https://schema.org', '@graph': [
+        webpage_schema(path, h['title'], h['desc']),
+        breadcrumb_schema([('Home', ''), ('Hospitality Websites', 'hospitality-website-booking.html'), (n, path)]),
+        service_schema(f'Hotel Booking Website, Room Booking App & Digital Marketing in {n}', h['desc'], path,
+                       [h['short'], h['district'], 'Tamil Nadu'] + h['areas'][:8], 'Hospitality software and digital marketing', offers),
+        faq_schema(faqs)]}
+    sh = h['short']
+    kw = (f'hotel booking website {sh}, resort website {sh}, cottage website {sh}, homestay website {sh}, room booking app {sh}, '
+          f'hotel management software {sh}, digital marketing {sh}, Meta ads for resorts {sh}, hotel SEO {sh}, DataZync {sh}')
+    body = head(h['title'], h['desc'], path, schema, kw)
+    body += nav('hospitality')
+    body += crumbs_html([('Home', 'index.html'), ('Hospitality Websites', 'hospitality-website-booking.html'), (n, None)])
+    body += hero(f'{n} · {h["district"]}',
+                 f'Booking websites, room booking apps &amp; marketing for <span class="highlight">{n}</span> stays',
+                 h['lead'], ['Direct booking website', 'Room booking app', 'Hotel management software', 'Meta & Google Ads'],
+                 f'Hi DataZync, I have a property in {sh} and need a booking website / marketing.')
+    body += section(f'DataZync in {sh}', f'Fill more rooms in {sh} — with fewer OTA commissions',
+                    f'<div class="prose"><p>{h["intro"]}</p><p>Everything is connected: the <strong>website</strong> takes bookings, the '
+                    '<strong>hotel software</strong> keeps rooms and bills in order, the <strong>app</strong> puts it on your phone, and our '
+                    '<strong>marketing</strong> brings the guests.</p></div>')
+    body += section('What you get', f'Hospitality technology for {sh}', cards([
+        ('🌐', 'Hotel booking website', 'Room types, seasonal rates, gallery, map, reviews and a booking calendar with UPI and card payments.'),
+        ('🛎️', 'Room booking app', 'Guests book from their phone; you get instant alerts and manage bookings from an owner app.'),
+        ('🏨', 'Hotel management software', 'Front desk, check-in/out, GST invoices, housekeeping, restaurant KOT and daily reports.'),
+        ('🔄', 'OTA & channel manager', 'Sync availability with Booking.com, Airbnb, Agoda, MakeMyTrip and Goibibo to avoid double bookings.'),
+        ('📍', 'Google Maps & hotel SEO', f'Google Business Profile, hotel schema and content for searches like “stay in {sh}”.'),
+        ('💬', 'WhatsApp booking flow', 'Enquiry → quote → payment link → confirmation, all on WhatsApp.'),
+    ]), alt=True)
+    body += section('Digital marketing', f'Digital marketing for {sh} hotels, resorts &amp; homestays', cards([
+        ('📣', 'Meta Ads', f'Facebook and Instagram campaigns aimed at travellers from {", ".join(h["sources"][:4])} with seasonal offers.'),
+        ('🔎', 'Google Ads', f'Search ads for “resorts in {sh}”, “{sh} cottages” and similar searches, with call and WhatsApp tracking.'),
+        ('🎬', 'Cinematic video & reels', 'Property walkthroughs, aerial-style views, food and experience reels for Instagram and YouTube.'),
+        ('⭐', 'Reviews & reputation', 'Simple review requests after checkout to grow ratings on Google and OTAs.'),
+        ('🤝', 'Social media management', 'Posts, stories and replies that keep your property visible all season.'),
+        ('📊', 'Booking reports', 'See which ads and posts brought enquiries and bookings, every month.'),
+    ]), sid='digital-marketing')
+    body += section('Stay types', f'Properties we work with in {sh}', chips([(x, None) for x in h['stays']]), alt=True)
+    body += section('Coverage', f'Areas we cover in and around {sh}', chips([(x, None) for x in h['areas']]))
+    body += section('Where guests come from', 'We target travellers from', chips([(c, city_url(dict((l, s) for s, l in CITY_PAGES)[c]) if c in dict((l, s) for s, l in CITY_PAGES) else None) for c in h['sources']]), alt=True)
+    body += section('Clients', 'Hospitality &amp; travel brands that trust DataZync', clients_html(HOSPITALITY_CLIENTS))
+    t, txt = h['local']
+    body += section('Local businesses', t, f'<div class="prose"><p>{txt}</p></div>', alt=True)
+    others = [(l, hill_url(x)) for x, l in HILL_PAGES if x != slug] + [('Munnar, Coorg & more', 'hospitality-website-booking.html#destinations')]
+    body += section('More hill stations', 'We also work in', chips(others))
+    body += faq_html(faqs, f'Questions from {sh} property owners')
+    body += cta(f'Get more direct bookings in {sh}', 'Share your property details on WhatsApp — we will suggest a website, app and marketing plan with a clear quote.',
+                f'Hi DataZync, I have a property in {sh}. I need a booking website / room booking app / marketing.')
+    body += tail()
+    write(path, body)
+
+# ───────────────────────── Service pages ─────────────────────────
+ALL_AREA_CHIPS = [(l, city_url(s)) for s, l in CITY_PAGES] + [(l, hill_url(h)) for h, l in HILL_PAGES] + [('All South India', 'areas-we-serve.html')]
+
+def build_mobile_app():
+    path = 'mobile-app-development.html'
+    title = 'Mobile App Development Company in Coimbatore — Android & iOS Apps | DataZync'
+    desc = ('DataZync builds Android and iOS mobile apps in Coimbatore for businesses across South India — booking apps, e-commerce and '
+            'delivery apps, B2B ordering, school, clinic and field-staff apps, with admin dashboards, payments and WhatsApp alerts.')
+    faqs = [
+        ('How much does it cost to build a mobile app?',
+         'It depends on screens, user types, integrations and whether you need Android, iOS or both. We break the app into clear modules and '
+         'share a fixed quote after a free requirement call.'),
+        ('How long does it take to build an app?',
+         'A focused first version (MVP) usually takes 6–10 weeks. Larger apps with multiple user roles and integrations take longer — we share a timeline before starting.'),
+        ('Do you publish the app on Google Play and the App Store?',
+         'Yes. We prepare store listings, screenshots and privacy details, and publish under your own developer accounts so you own the app.'),
+        ('Will I get an admin panel to manage the app?',
+         'Yes. Every app comes with a web admin dashboard to manage users, orders or bookings, content and reports.'),
+        ('Do you provide support after launch?',
+         'Yes. We offer maintenance plans for bug fixes, OS updates, new features and server monitoring.'),
+    ]
+    schema = {'@context': 'https://schema.org', '@graph': [
+        webpage_schema(path, title, desc),
+        breadcrumb_schema([('Home', ''), ('Mobile App Development', path)]),
+        service_schema('Mobile App Development', desc, path,
+                       ['Coimbatore', 'Erode', 'Salem', 'Chennai', 'Bengaluru', 'Kochi', 'Hyderabad', 'Madurai', 'Ooty', 'Kodaikanal', 'South India'],
+                       'Mobile application development',
+                       ['Android app development', 'iOS app development', 'Cross-platform apps', 'Room booking app', 'E-commerce & delivery apps',
+                        'B2B ordering apps', 'School & college apps', 'Clinic & appointment apps', 'Field staff & attendance apps', 'Admin dashboard & APIs']),
+        faq_schema(faqs)]}
+    body = head(title, desc, path, schema,
+                'mobile app development Coimbatore, app development company Coimbatore, Android app development, iOS app development, '
+                'app developers Erode, app development Salem, room booking app, delivery app development, DataZync')
+    body += nav('apps')
+    body += crumbs_html([('Home', 'index.html'), ('Mobile App Development', None)])
+    body += hero('Android · iOS · Admin dashboards',
+                 'Mobile app development for <span class="highlight">growing businesses</span>',
+                 'DataZync designs and builds <strong>Android and iOS apps</strong> — booking, ordering, delivery, education, healthcare and staff apps — '
+                 'with a web admin panel, online payments and WhatsApp notifications. Built in Coimbatore for businesses across South India.',
+                 ['Android & iOS', 'Admin dashboard', 'UPI & card payments', 'Play Store & App Store publishing'],
+                 'Hi DataZync, I want to build a mobile app.')
+    body += section('Apps we build', 'Apps for every kind of business', cards([
+        ('🛎️', 'Room & hotel booking apps', 'Guest booking app plus owner app with room calendar, payments and alerts.'),
+        ('🛒', 'E-commerce & delivery apps', 'Product catalogue, cart, payments, order tracking and delivery partner app.'),
+        ('🏭', 'B2B ordering apps', 'Dealer logins, price lists, bulk orders and dispatch status for manufacturers and traders.'),
+        ('🎓', 'School & college apps', 'Attendance, homework, fees, circulars and parent communication.'),
+        ('🏥', 'Clinic & appointment apps', 'Doctor schedules, appointment booking, reminders and prescriptions.'),
+        ('🧑‍🔧', 'Field staff & attendance apps', 'GPS check-in, tasks, photos, expense claims and live dashboards.'),
+        ('🚕', 'Taxi, travel & tour apps', 'Trip booking, driver assignment, fare calculation and payments.'),
+        ('🍽️', 'Restaurant & food apps', 'Menu, table booking, online orders and kitchen display.'),
+        ('🤖', 'AI-powered apps', 'Chat assistants, smart search and automation built into your app.'),
+    ]), alt=True)
+    body += section('Every app includes', 'Built to launch, built to last', cards([
+        ('🎨', 'UI/UX design', 'Clickable prototype approved before development starts.'),
+        ('🧭', 'Admin dashboard', 'Manage users, content, orders, bookings and reports from the web.'),
+        ('💳', 'Payments', 'Razorpay, PhonePe, Cashfree or Stripe with UPI, cards and wallets.'),
+        ('🔔', 'Notifications', 'Push notifications, SMS and WhatsApp alerts.'),
+        ('🔐', 'Security', 'Secure login (OTP), role-based access and encrypted data.'),
+        ('🚀', 'Store publishing', 'Play Store and App Store listing and release support.'),
+    ], 'c3'))
+    body += section('Process', 'How we build your app', steps([
+        ('Requirement call', 'We understand users, features and goals, and split the app into modules.'),
+        ('Design & prototype', 'Screens designed and shared as a clickable prototype.'),
+        ('Build & test', 'Weekly builds you can install and test on your own phone.'),
+        ('Launch & support', 'Publish to the stores, train your team and keep improving.'),
+    ]), alt=True)
+    body += section('Areas', 'Mobile app development across South India', chips(ALL_AREA_CHIPS))
+    body += faq_html(faqs)
+    body += cta('Have an app idea?', 'Share it on WhatsApp — we will suggest features, a timeline and a quote.', 'Hi DataZync, I want to build a mobile app.')
+    body += tail()
+    write(path, body)
+
+def build_hotel_software():
+    path = 'hotel-management-software.html'
+    title = 'Hotel Management Software & Room Booking App for Hotels, Resorts & Homestays | DataZync'
+    desc = ('DataZync hotel management software and room booking app for hotels, resorts, cottages and homestays in Ooty, Kodaikanal, Yercaud, '
+            'Valparai, Coimbatore and across South India — front desk, booking engine, GST billing, housekeeping, restaurant POS and channel manager.')
+    faqs = [
+        ('What is hotel management software (PMS)?',
+         'A property management system runs your hotel day to day: room calendar, reservations, check-in and check-out, guest records, billing, '
+         'housekeeping and reports. DataZync builds it around how your property actually works.'),
+        ('Is there a room booking app for guests?',
+         'Yes. Guests can see available rooms, choose dates, pay online and receive confirmation on WhatsApp. Owners get a separate app to view bookings, occupancy and payments.'),
+        ('Can it connect to Booking.com, Airbnb, Agoda and MakeMyTrip?',
+         'Yes, through a channel manager integration, so availability updates everywhere and double bookings are avoided.'),
+        ('Does it generate GST invoices?',
+         'Yes. Room, food and service bills are generated with GST, and you can download daily, monthly and tax reports.'),
+        ('Is it suitable for a small homestay?',
+         'Yes. Small properties can start with booking, billing and the owner app, and add restaurant, housekeeping or multi-property features later.'),
+        ('Can I manage more than one property?',
+         'Yes. Multi-property groups get a single login with property-wise reports and a combined dashboard.'),
+    ]
+    areas = ['Ooty', 'Coonoor', 'Kotagiri', 'Kodaikanal', 'Yercaud', 'Valparai', 'Coimbatore', 'Erode', 'Salem', 'Munnar', 'Coorg', 'Wayanad', 'South India']
+    schema = {'@context': 'https://schema.org', '@graph': [
+        webpage_schema(path, title, desc),
+        breadcrumb_schema([('Home', ''), ('Hotel Management Software', path)]),
+        {'@type': 'SoftwareApplication', '@id': SITE + path + '#software', 'name': 'DataZync Hotel Management Software',
+         'applicationCategory': 'BusinessApplication', 'applicationSubCategory': 'Hotel property management system',
+         'operatingSystem': 'Web, Android, iOS', 'description': desc, 'publisher': ORG_REF, 'url': SITE + path,
+         'featureList': ['Room booking engine', 'Room booking app for guests', 'Owner mobile app', 'Front desk & check-in',
+                         'GST billing', 'Housekeeping', 'Restaurant POS & KOT', 'Channel manager & OTA sync', 'WhatsApp notifications', 'Reports'],
+         'offers': {'@type': 'Offer', 'priceCurrency': 'INR', 'availability': 'https://schema.org/InStock', 'url': SITE + 'index.html#contact'}},
+        service_schema('Hotel Management Software & Room Booking App Development', desc, path, areas,
+                       'Hotel software development',
+                       ['Hotel management software (PMS)', 'Room booking app', 'Online booking engine', 'Channel manager integration',
+                        'Restaurant POS', 'Housekeeping app']),
+        faq_schema(faqs)]}
+    body = head(title, desc, path, schema,
+                'hotel management software, hotel software Coimbatore, room booking app, hotel booking app, resort management software, '
+                'homestay booking software, PMS India, hotel software Ooty, hotel software Kodaikanal, hotel billing software GST, DataZync')
+    body += nav('hotelsw')
+    body += crumbs_html([('Home', 'index.html'), ('Hotel Management Software', None)])
+    body += hero('PMS · Booking engine · Room booking app',
+                 'Hotel management software &amp; <span class="highlight">room booking app</span>',
+                 'Run bookings, check-ins, billing, housekeeping and your restaurant from one system — on desktop and mobile. '
+                 'Built by DataZync for <strong>hotels, resorts, cottages and homestays</strong> in Ooty, Kodaikanal, Yercaud, Valparai and across South India.',
+                 ['Room calendar & booking engine', 'GST billing', 'Owner & guest apps', 'OTA channel sync'],
+                 'Hi DataZync, I want a demo of the hotel management software / room booking app.')
+    body += section('Features', 'Everything your front desk needs', cards([
+        ('📅', 'Room calendar & reservations', 'Drag-and-drop calendar, room types, rates, seasons, blocks and group bookings.'),
+        ('🧾', 'Front desk & GST billing', 'Check-in/out, ID capture, advances, folios and GST invoices in seconds.'),
+        ('🧹', 'Housekeeping', 'Room status (clean, dirty, inspected), tasks and staff assignment from a phone.'),
+        ('🍽️', 'Restaurant POS & KOT', 'Table orders, kitchen tickets and room-charge posting.'),
+        ('🔄', 'Channel manager', 'Two-way sync with Booking.com, Airbnb, Agoda, MakeMyTrip and Goibibo.'),
+        ('🌐', 'Website booking engine', 'Direct bookings from your own website with UPI and card payments.'),
+        ('💬', 'WhatsApp automation', 'Booking confirmations, directions, check-in reminders and feedback requests.'),
+        ('📊', 'Reports', 'Occupancy, ADR, revenue, collections, GST and staff reports.'),
+        ('🏢', 'Multi-property', 'Manage several properties with one login and combined dashboards.'),
+    ]), alt=True)
+    body += section('Room booking app', 'Room booking app for guests — and an app for owners', cards([
+        ('📱', 'Guest booking app', 'Browse rooms, check availability, choose dates and pay online. Confirmation arrives on WhatsApp.',
+         ['Real-time availability', 'UPI, card & wallet payments', 'Booking history & invoices']),
+        ('👤', 'Owner & manager app', 'See today’s arrivals, departures, occupancy and collections from anywhere.',
+         ['Instant booking alerts', 'Block or open rooms', 'Daily revenue summary']),
+        ('🛎️', 'Staff app', 'Housekeeping and front-desk tasks on the phone, with photos and status updates.',
+         ['Room status updates', 'Task assignment', 'Maintenance requests']),
+    ]), sid='booking-app')
+    body += section('Who it is for', 'Built for South Indian hospitality', chips([
+        ('Hotels', None), ('Resorts', None), ('Cottages', None), ('Homestays', None), ('Villas', None), ('Tea-estate bungalows', None),
+        ('Lodges', None), ('Service apartments', None), ('Hostels', None), ('Multi-property groups', None)]), alt=True)
+    body += section('Locations', 'Hotel software &amp; booking apps for', chips(
+        [(l, hill_url(h)) for h, l in HILL_PAGES] + [('Munnar', 'hospitality-website-booking.html#destinations'), ('Coorg', 'hospitality-website-booking.html#destinations'),
+         ('Wayanad', 'hospitality-website-booking.html#destinations')] + [(l, city_url(s)) for s, l in CITY_PAGES]))
+    body += section('Clients', 'Hospitality brands that trust DataZync', clients_html(HOSPITALITY_CLIENTS), alt=True)
+    body += faq_html(faqs)
+    body += cta('See it working for your property', 'Ask for a free demo on WhatsApp — tell us your number of rooms and what you use today.',
+                'Hi DataZync, please share a demo of the hotel management software and room booking app.')
+    body += tail()
+    write(path, body)
+
 # ───────────────────────── sitemap & robots ─────────────────────────
 def build_sitemap():
     pages = [('', '1.0', 'weekly'), ('about.html', '0.8', 'monthly'), ('hospitality-website-booking.html', '0.9', 'monthly'),
              ('digital-marketing-agency.html', '0.9', 'monthly'), ('areas-we-serve.html', '0.8', 'monthly')]
+    pages += [(p, '0.9', 'monthly') for p, _ in SERVICE_PAGES]
     pages += [(city_url(s), '0.8', 'monthly') for s, _ in CITY_PAGES]
+    pages += [(hill_url(h), '0.8', 'monthly') for h, _ in HILL_PAGES]
     pages += [('deliver.html', '0.6', 'monthly'), ('team.html', '0.6', 'monthly'), ('careers.html', '0.6', 'weekly')]
     urls = ''.join(f'  <url>\n    <loc>{SITE}{p}</loc>\n    <lastmod>{TODAY}</lastmod>\n    <changefreq>{f}</changefreq>\n    <priority>{pr}</priority>\n  </url>\n'
                    for p, pr, f in pages)
@@ -757,4 +1128,7 @@ if __name__ == '__main__':
     build_marketing()
     build_areas()
     for s, _ in CITY_PAGES: build_city(s)
+    for h, _ in HILL_PAGES: build_hill(h)
+    build_mobile_app()
+    build_hotel_software()
     build_sitemap()
